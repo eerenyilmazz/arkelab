@@ -133,7 +133,7 @@ export function Sidebar({
           <ClassicNav nav={nav} view={view} select={onSelectView} sessions={sessions} />
         </section>
         <div className="sidebar-bottom">
-          <button className={view === "settings" ? "selected" : ""} title={msg("m_e7d1edc741f30f48")} aria-label={msg("m_e7d1edc741f30f48")} onClick={() => onSelectView("settings")}>
+          <button className={["settings", "profiles", "integrations", "storage", "knowledge"].includes(view) ? "selected" : ""} title={msg("m_e7d1edc741f30f48")} aria-label={msg("m_e7d1edc741f30f48")} onClick={() => onSelectView("settings")}>
             <Settings2 size={17} />
             {msg("m_4bff183ea826517b")}
           </button>

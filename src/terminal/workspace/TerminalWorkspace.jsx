@@ -12,7 +12,6 @@ import { layoutShortcutLabel } from '../terminal-keymap.mjs';
 import { TERMINAL_FONTS, fontPlatform, fontStack, platformFonts, themes } from '../themes.mjs';
 import { currentTerminalSettings, loadTerminalPreferences, readTerminalSettings, saveTerminalPreferences, subscribeTerminalSettings } from '../terminal-settings.mjs';
 import './terminalWorkspace.css';
-const SynapseWorkspace = React.lazy(() => import('../../components/synapse/SynapseWorkspace').then((module) => ({ default: module.SynapseWorkspace })));
 const ICONS = { terminal: SquareTerminal, claude: Asterisk, 'claude-code': Bot, opencode: CodeXml, cursor: MousePointer2, copilot: Github, codex: Hexagon, gemini: Sparkles, agent: BotMessageSquare };
 const ICON_LABELS = { terminal: 'Terminal', claude: 'Claude', 'claude-code': 'Claude Code', opencode: 'OpenCode', cursor: 'Cursor', copilot: 'Copilot', codex: 'Codex', gemini: 'Gemini', agent: 'Agent' };
 const PROVIDERS = [['shell', 'Shell'], ['claude', 'Claude Code'], ['codex', 'Codex'], ['opencode', 'OpenCode'], ['gemini', 'Gemini CLI']];
@@ -210,7 +209,7 @@ function SplitView({ node, path, render, onRatio }) {
     <div className="tw-split-part" style={{ flexBasis: (1 - node.ratio) * 100 + '%' }}><SplitView node={node.b} path={[...path, 'b']} render={render} onRatio={onRatio} /></div>
   </div>;
 }
-export function TerminalWorkspace({ projectId, projectName = 'ArkeLab', company, sessions, activeSessionId, canCreate, starting, call, update, onNewTerminal, onActiveSession, onChanged, onOpenGit, onOpenBoard, onOpenAccounts, assistant, activity }) {
+export function TerminalWorkspace({ projectId, projectName = 'ArkeLab', company, sessions, activeSessionId, canCreate, starting, call, update, onNewTerminal, onActiveSession, onChanged, onOpenGit, onOpenBoard, onOpenAccounts, assistant, activity, teamRoles = false }) {
   const workspaceRef = useRef(null);
   useLayoutEffect(() => {
     const host = workspaceRef.current;
@@ -577,8 +576,7 @@ export function TerminalWorkspace({ projectId, projectName = 'ArkeLab', company,
   };
   return <section ref={workspaceRef} className={'terminal-workspace' + (maximized ? ' is-max' : '') + (drag ? ' is-dragging' : '')} data-view={view}>
     <header className="tw-tabs" role="tablist" aria-label={msg("m_5321550f56c9a3c4")}>
-      <button type="button" role="tab" aria-selected={view === 'synapse'} aria-label={msg("m_338fa3cf2b6178d7")} title={msg("m_393b64ad255853c4")} className={'tw-label tw-workspace-launch' + (view === 'synapse' ? ' active' : '')} onClick={() => setView(view === 'synapse' ? 'terminal' : 'synapse')}><Network size={14} />{msg("m_5321550f56c9a3c4")}</button>
-      <button type="button" className="tw-tab tw-tab-plain" disabled={busy || !company?.projectTeams?.[projectId]?.roleIds?.includes('project-manager')} onClick={openPm} title={msg("m_564b5083d1c3766d")}><BotMessageSquare size={15}/>{msg("m_c43a114bd0b1a5ff")}</button>
+      {teamRoles && company?.projectTeams?.[projectId]?.roleIds?.includes('project-manager') && <button type="button" className="tw-tab tw-tab-plain" disabled={busy} onClick={openPm} title={msg("m_564b5083d1c3766d")}><BotMessageSquare size={15}/>{msg("m_c43a114bd0b1a5ff")}</button>}
       <button type="button" className="tw-icon-button tw-extras-toggle" aria-expanded={extrasOpen} aria-label={extrasOpen ? msg("m_d41eebde4ae390de") : msg("m_94ec1d988fcdec33")} title={extrasOpen ? msg("m_09de32e78e2fc47e") : msg("m_410cf93835b6dba1")} onClick={toggleExtras}>{extrasOpen ? <ChevronLeft size={15} /> : <ChevronRight size={15} />}</button>
       {assistant && (extrasOpen || view === 'assistant') && <button type="button" role="tab" aria-selected={view === 'assistant'} className={'tw-tab tw-tab-plain' + (view === 'assistant' ? ' active' : '')} onClick={() => setView('assistant')}><MessageSquare size={15} strokeWidth={1.8} />{msg("m_7a357d36fedb30b3")}</button>}
       {activity && (extrasOpen || view === 'activity') && <button type="button" role="tab" aria-selected={view === 'activity'} className={'tw-tab tw-tab-plain' + (view === 'activity' ? ' active' : '')} onClick={() => setView('activity')}><Activity size={15} strokeWidth={1.8} />{msg("m_028de728f7023728")}</button>}
@@ -682,7 +680,6 @@ export function TerminalWorkspace({ projectId, projectName = 'ArkeLab', company,
       <button type="button" className="tw-icon-button" aria-label={msg("m_4312207c95e1e1c1")} onClick={() => { setSearchOpen(false); runtime()?.clearSearch(); }}><X size={14} /></button>
     </form>}
     <div className="tw-body">
-      {view === 'synapse' && <React.Suspense fallback={<div className="tw-empty"><Hexagon size={28} /><p>{msg("m_b592b25b42cdbab0")}</p></div>}><SynapseWorkspace projectId={projectId} projectName={projectName} company={company} call={call} update={update} canCreate={canCreate} sessions={sessions} onNewTerminal={onNewTerminal} onActiveSession={onActiveSession} onChanged={onChanged} onOpenGit={onOpenGit} onOpenBoard={onOpenBoard} onOpenAccounts={onOpenAccounts} onOpenTerminal={() => setView('terminal')} /></React.Suspense>}
       {view === 'assistant' && <div className="tw-side-view">{assistant}</div>}
       {view === 'activity' && <div className="tw-side-view">{activity}</div>}
       {view === 'terminal' && shown && <SplitView node={shown} path={[]} render={renderPane} onRatio={(path, ratio) => commitTree(setTreeRatio(latest.current.shown, path, ratio))} />}

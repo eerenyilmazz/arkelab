@@ -17,7 +17,8 @@
     "tailnet:build": "node scripts/build-tailnet.mjs",
     "i18n:extract": "node scripts/localize-ui.mjs --write",
     "i18n:check": "node scripts/localize-ui.mjs",
-    "live:install": "node scripts/install-live-launcher.cjs"
+    "live:install": "node scripts/install-live-launcher.cjs",
+    "i18n:prune": "node scripts/prune-ui-catalog.mjs"
   },
   "dependencies": {
     "@iarna/toml": "2.2.5",
@@ -30,9 +31,6 @@
     "@babel/parser": "^8.0.7",
     "@electron/rebuild": "^4.0.0",
     "@fontsource-variable/manrope": "^5.2.0",
-    "@react-three/drei": "^10.7.9",
-    "@react-three/fiber": "^9.8.2",
-    "@react-three/postprocessing": "^3.2.2",
     "@xterm/addon-clipboard": "^0.2.0",
     "@xterm/addon-fit": "^0.11.0",
     "@xterm/addon-search": "^0.16.0",
@@ -43,17 +41,13 @@
     "dockview-react": "^8.6.1",
     "electron": "^41.0.0",
     "electron-builder": "^26.0.0",
-    "framer-motion": "^14.6.0",
     "lucide-react": "^0.468.0",
     "playwright": "^1.56.0",
-    "postprocessing": "^6.39.5",
     "prettier": "^3.9.10",
     "qrcode.react": "^4.2.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "three": "^0.186.1",
-    "vite": "^7.0.0",
-    "zustand": "^5.0.16"
+    "vite": "^7.0.0"
   },
   "build": {
     "afterPack": "scripts/after-pack.cjs",

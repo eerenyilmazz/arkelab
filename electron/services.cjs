@@ -75,7 +75,7 @@ class Services {
     this.data.schema = 3;
     dropStudios(this.data);
     for (const [key, value] of Object.entries({
-      preferences: { inspector: true, defaultProvider: "shell" },
+      preferences: { inspector: false, defaultProvider: "shell" },
       scans: {},
       packages: [],
       runs: [],
@@ -519,6 +519,8 @@ class Services {
     )
       throw Error("Invalid terminal layout");
     const terminal = values.terminal === undefined ? undefined : normalizeTerminalPreferences(values.terminal, this.data.preferences.terminal);
+    if (values.teamRoles !== undefined && typeof values.teamRoles !== "boolean")
+      throw Error("Invalid team roles preference");
     if (
       values.sidebarCollapsed !== undefined &&
       typeof values.sidebarCollapsed !== "boolean"
@@ -533,6 +535,7 @@ class Services {
       "sharedFilePackages",
       "terminalSplit",
       "sidebarCollapsed",
+      "teamRoles",
     ])
       if (values[key] !== undefined) this.data.preferences[key] = values[key];
     if (terminal !== undefined) this.data.preferences.terminal = terminal;

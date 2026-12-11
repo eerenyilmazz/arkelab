@@ -85,7 +85,7 @@ test("sidebar collapse is a local preference and stays out of signed workspace l
   const workspaceId = "default";
   services.preferences({ sidebarCollapsed: true });
   assert.equal(services.data.preferences.sidebarCollapsed, true);
-  assert.equal(services.data.preferences.inspector, true);
+  assert.equal(services.data.preferences.inspector, false);
   const reloaded = new Services(file);
   assert.equal(reloaded.data.preferences.sidebarCollapsed, true);
   reloaded.preferences({ sidebarCollapsed: false });

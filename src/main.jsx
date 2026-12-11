@@ -70,13 +70,27 @@ import {
 } from "./pages.jsx";
 import { IntegrationsPage } from "./integrations-page.jsx";
 import { TaskBoardPanel } from "./task-board-panel.jsx";
-const SynapseWorkspace = React.lazy(() => import("./components/synapse/SynapseWorkspace").then((module) => ({ default: module.SynapseWorkspace })));
 const empty = {
   projects: [],
   tasks: [],
   sessions: [],
 };
+// The sidebar shows a few groups; a group with several screens opens them as tabs at the top of the page.
 const nav = [
+  ["overview", msg("m_d4b1ea5708dd5329"), LayoutDashboard, ["overview"]],
+  ["terminal", msg("m_7482c40f80396cac"), TerminalSquare, ["terminal"]],
+  ["board", msg("m_b3a60e61a5233d05"), Columns3, ["board"]],
+  ["git", msg("m_b949c922b6ef9ffb"), FolderGit2, ["git"]],
+  ["code", msg("m_340f463033e0fd5d"), Code2, ["tools", "ide"]],
+  ["automation", msg("m_c31229cf26ef6a8b"), ListChecks, ["routines", "templates"]],
+  ["ai", msg("m_11fb682be0a0233d"), Settings2, ["ai-tools", "models", "organization"]],
+];
+const settingsViews = ["settings", "profiles", "integrations", "storage", "knowledge"];
+// Roles and templates (company, PM and specialist agents) only appear when team roles are turned on in Settings.
+const groupViews = (views, teamRoles) => teamRoles ? views : views.filter((view) => view !== "organization");
+const viewGroup = (view, teamRoles) => settingsViews.includes(view) ? settingsViews : groupViews(nav.find((group) => group[3].includes(view))?.[3] || [], teamRoles);
+// Every screen, for page titles, tabs and the command palette.
+const pages = [
   ["overview", msg("m_a0fc843e280af879"), LayoutDashboard],
   ["terminal", msg("m_5261cc327d6a83e4"), TerminalSquare],
   ["ide", msg("m_2a79f5d9f8b3770a"), Code2],
@@ -92,7 +106,9 @@ const nav = [
   ["profiles", msg("m_0f8e4ae36c4875f0"), ShieldCheck],
   ["storage", msg("m_fc4b0da80b1ceb5c"), Settings2],
   ["integrations", msg("m_fbdde700237f60e3"), ArrowUpRight],
+  ["settings", msg("m_4bff183ea826517b").trim(), Settings2],
 ];
+const pageLabel = (view) => pages.find((n) => n[0] === view)?.[1];
 const api = window.arke;
 function App() {
   const [nexusOpen,setNexusOpen]=useState(false);
@@ -113,7 +129,7 @@ function App() {
     [palette, setPalette] = useState(false),
     [activeSession, setActiveSession] = useState(null),
     [starting, setStarting] = useState(false),
-    [inspector, setInspector] = useState(true);
+    [inspector, setInspector] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const setView = target => setRawView(['agents','definition','services','development','workflows','scope'].includes(target) ? 'terminal' : target);
   const [quickNotice,setQuickNotice]=useState(''),[layoutOpen,setLayoutOpen]=useState(false);
@@ -241,7 +257,7 @@ function App() {
           <div>{state.company?.name || msg("m_f9af85abf406f9a6")}<ChevronRight size={13} /> {current?.name || msg("m_30bcb5bccd3e2e26")}{" "}
             <ChevronRight size={13} />
             <strong>
-              {(view==='legacy-packages'?msg("m_c5a0f21f7c529fcd"):view==='legacy-tools'?msg("m_178a30bb59b16115"):nav.find((n) => n[0] === view)?.[1]) || msg("m_e7d1edc741f30f48")}
+              {(view==='legacy-packages'?msg("m_c5a0f21f7c529fcd"):view==='legacy-tools'?msg("m_178a30bb59b16115"):pageLabel(view)) || msg("m_e7d1edc741f30f48")}
             </strong>
           </div>
           <span className="environment">
@@ -311,7 +327,7 @@ function App() {
                 <h1>
                   {view === "overview"
                     ? msg("m_f3eee3609b821465")
-                    : nav.find((n) => n[0] === view)?.[1] || msg("m_e7d1edc741f30f48")}
+                    : pageLabel(view) || msg("m_e7d1edc741f30f48")}
                 </h1>
                 <p>
                   {view === "overview"
@@ -333,6 +349,7 @@ function App() {
                 <Plus size={16} />{msg("m_770ab21514018fbe")}</button>
               </div>
             </div>
+            {viewGroup(view,state.preferences?.teamRoles)?.length>1&&<div className="view-tabs" role="tablist">{viewGroup(view,state.preferences?.teamRoles).map(id=><button key={id} role="tab" aria-selected={view===id} className={view===id?'selected':''} onClick={()=>setView(id)}>{pageLabel(id)}</button>)}</div>}
             {!['terminal','knowledge','usage','profiles','board','git'].includes(view)&&<ScreenGuide view={view} navigate={setView}/>}
             {current&&view==='knowledge'&&<ScopeNotes key={state.profile?.id+project} state={state} type="project" id={project} call={call} update={update} onConsult={()=>setSetup({type:'project',existingId:project})}/>}
             {quickNotice&&<p role="status" className="quick-notice">{quickNotice}</p>}
@@ -374,7 +391,7 @@ function App() {
             )}
             {view === "terminal" && (
               <>
-                {current ? <TerminalWorkspace key={project} projectId={project} projectName={current.name} company={state.company} onOpenBoard={() => setView('board')} onOpenAccounts={() => setView('models')} onOpenGit={() => setView('git')} sessions={visibleSessions(state.sessions, project)} activeSessionId={activeSession?.id} canCreate={!!current && !starting && !terminalCapacity} starting={starting} call={call} update={update} onNewTerminal={start} onActiveSession={setActiveSession} onChanged={load} assistant={<TerminalAssistant key={state.profile?.id+project+activeSession?.id} state={state} project={project} session={activeSession} navigate={setView} call={call}/>} activity={<AiAccounts call={call} project={current} onResume={(provider,id)=>start(provider,null,id)} jobs={<TerminalJobs key={'jobs'+state.profile?.id+project} project={project} call={call} update={update} embedded/>} usage={<details className="terminal-usage"><summary>{msg("m_1882c2b98731e1bc")}</summary><UsagePage state={state} project={project} call={call} /></details>}/>} /> : <div className="terminal-empty"><TerminalSquare size={34} /><h2>{msg("m_14d055ee519274f1")}</h2><p>{msg("m_82534a275e377d0e")}</p><small>{msg("m_4b7c6d7c621b4d84")}</small></div>}
+                {current ? <TerminalWorkspace key={project} teamRoles={!!state.preferences?.teamRoles} projectId={project} projectName={current.name} company={state.company} onOpenBoard={() => setView('board')} onOpenAccounts={() => setView('models')} onOpenGit={() => setView('git')} sessions={visibleSessions(state.sessions, project)} activeSessionId={activeSession?.id} canCreate={!!current && !starting && !terminalCapacity} starting={starting} call={call} update={update} onNewTerminal={start} onActiveSession={setActiveSession} onChanged={load} assistant={<TerminalAssistant key={state.profile?.id+project+activeSession?.id} state={state} project={project} session={activeSession} navigate={setView} call={call}/>} activity={<AiAccounts call={call} project={current} onResume={(provider,id)=>start(provider,null,id)} jobs={<TerminalJobs key={'jobs'+state.profile?.id+project} project={project} call={call} update={update} embedded/>} usage={<details className="terminal-usage"><summary>{msg("m_1882c2b98731e1bc")}</summary><UsagePage state={state} project={project} call={call} /></details>}/>} /> : <div className="terminal-empty"><TerminalSquare size={34} /><h2>{msg("m_14d055ee519274f1")}</h2><p>{msg("m_82534a275e377d0e")}</p><small>{msg("m_4b7c6d7c621b4d84")}</small></div>}
               </>
             )}
             {view === "board" && (
@@ -585,6 +602,10 @@ function App() {
               <section className="settings">
                 <h2>{msg("m_2a2ad86bf2765110")}</h2>
                 <p>{msg("m_09a2ac3d6ed8757a")}</p>
+                <label className="setting setting-toggle">
+                  <span>{msg("m_e806a22a0827ee23")}<small>{msg("m_4004006a28649abe")}</small></span>
+                  <input type="checkbox" checked={!!state.preferences?.teamRoles} onChange={(e) => update("preferences", { teamRoles: e.target.checked })} />
+                </label>
                 {[
                   [
                     "Automatic workflow",
@@ -746,7 +767,7 @@ function App() {
               />
               <button onClick={() => setPalette(false)}>{msg("m_52f878edb34fa14f")}</button>
             </div>
-            {nav
+            {pages
               .filter((n) =>
                 n[1]
                   .toLocaleLowerCase(locale)
@@ -773,5 +794,4 @@ function App() {
   );
 }
 registerTerminalPane(TerminalPane);
-const synapsePreview = new URLSearchParams(window.location.search).has('synapse-preview');
-createRoot(document.getElementById("root")).render(synapsePreview ? <div style={{ position: 'fixed', inset: 0, background: '#030711' }}><React.Suspense fallback={null}><SynapseWorkspace projectName="ArkeLab" /></React.Suspense></div> : <App />);
+createRoot(document.getElementById("root")).render(<App />);
