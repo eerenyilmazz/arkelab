@@ -19,7 +19,7 @@ module.exports = {
         expectedHash: null,
         idempotent: false,
       };
-    } else if (type === "html-lang-tr") {
+    } else if (type === "html-lang-en") {
       const file = this.fileRead(projectId, "index.html");
       if (!/^\s*(?:<!doctype html>\s*)?<html\b/i.test(file.content))
         throw Error("No supported HTML root tag found");
@@ -27,9 +27,9 @@ module.exports = {
         /\slang\s*=/i.test(tag)
           ? tag.replace(
               /\slang\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/i,
-              ' lang="tr"',
+              ' lang="en"',
             )
-          : tag.replace(/>$/, ' lang="tr">'),
+          : tag.replace(/>$/, ' lang="en">'),
       );
       plan = {
         projectId,

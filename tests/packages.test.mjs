@@ -39,15 +39,15 @@ test("controlled HTML transform preserves user content and rejects stale source"
     target,
     '<!doctype html><html lang="en"><body>Personal content</body></html>',
   );
-  const plan = s.featurePlan(p.id, "html-lang-tr");
-  assert.ok(plan.after.includes('lang="tr"'));
+  const plan = s.featurePlan(p.id, "html-lang-en");
+  assert.ok(plan.after.includes('lang="en"'));
   assert.ok(plan.after.includes("Personal content"));
   fs.writeFileSync(target, '<html lang="de">New content</html>');
   assert.throws(() => s.featureApply(plan.id, plan.hash));
-  const fresh = s.featurePlan(p.id, "html-lang-tr");
+  const fresh = s.featurePlan(p.id, "html-lang-en");
   s.featureApply(fresh.id, fresh.hash);
   assert.ok(fs.readFileSync(target, "utf8").includes("New content"));
-  const same = s.featurePlan(p.id, "html-lang-tr");
+  const same = s.featurePlan(p.id, "html-lang-en");
   assert.equal(same.before, same.after);
 });
 test("project relink preserves identity and task relationships after directory move", (t) => {

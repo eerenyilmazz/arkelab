@@ -8,7 +8,7 @@ export function orderedTemplates(templates = []) {
     }
     return names;
   };
-  return templates.map(item => { const names = ancestry(item); return { ...item, depth: names.length - 1, order: names.join('/') }; }).sort((a, b) => a.order.localeCompare(b.order, 'tr'));
+  return templates.map(item => { const names = ancestry(item); return { ...item, depth: names.length - 1, order: names.join('/') }; }).sort((a, b) => a.order.localeCompare(b.order, 'en'));
 }
 
 export function templateForest(templates = []) {

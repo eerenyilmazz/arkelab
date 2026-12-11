@@ -11,7 +11,7 @@ export function displayProjectName(project, projects) {
 }
 
 export function ProjectList({ state, project, select, onAdd, onManage, onRemove, sectionOpen = true, onToggleSection }) {
-  const projects = [...(state.projects || [])].sort((a,b) => a.name.localeCompare(b.name, 'tr'));
+  const projects = [...(state.projects || [])].sort((a,b) => a.name.localeCompare(b.name, 'en'));
   return <section className={'side-section project-list'+(sectionOpen?'':' is-section-closed')} aria-label={msg("m_30bcb5bccd3e2e26")}>
     <header>{onToggleSection ? <button type="button" className="tree-section" aria-expanded={sectionOpen} onClick={onToggleSection}><ChevronRight size={13} className={sectionOpen?'tree-open':''}/><span>{msg("m_30bcb5bccd3e2e26")}</span></button> : <span>{msg("m_30bcb5bccd3e2e26")}</span>}<div><button aria-label={msg("m_f7b90fd042f3e499")} title={msg("m_f7b90fd042f3e499")} onClick={()=>onAdd({type:'project',company:true})}><FolderPlus size={14}/></button><button aria-label={msg("m_9f3421bdbc46ba3c")} title={msg("m_9f3421bdbc46ba3c")} onClick={onManage}><Settings2 size={14}/></button></div></header>
     {sectionOpen && <div className="project-list-scroll"><div className="tree-projects">{projects.map(item => {

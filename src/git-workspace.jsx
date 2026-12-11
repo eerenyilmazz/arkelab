@@ -52,7 +52,7 @@ function when(value) {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return value || "";
   const minutes = Math.round((Date.now() - date.getTime()) / 60000);
-  const relative = new Intl.RelativeTimeFormat("tr", { numeric: "auto" });
+  const relative = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
   if (minutes < 60) return relative.format(-minutes, "minute");
   if (minutes < 60 * 24) return relative.format(-Math.round(minutes / 60), "hour");
   if (minutes < 60 * 24 * 7) return relative.format(-Math.round(minutes / 1440), "day");

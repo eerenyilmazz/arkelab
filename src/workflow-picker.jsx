@@ -13,7 +13,7 @@ export function WorkflowPicker({routines,runs,selected,onSelect}){
     const group=['failed','interrupted'].includes(state)?'attention':['running','cancelling'].includes(state)?'running':last?'recent':'idle';
     return {id:r.id,name:v.name,purpose:v.purpose,steps:v.steps.length,state,at:last?.startedAt||'',group,template:!!r.templateId};}),[routines,runs]);
   const q=query.trim().toLowerCase();
-  const visible=useMemo(()=>rows.filter(r=>!q||(r.name+' '+r.purpose).toLowerCase().includes(q)).sort((a,b)=>order.indexOf(a.group)-order.indexOf(b.group)||String(b.at).localeCompare(String(a.at))||a.name.localeCompare(b.name,'tr')),[rows,q]);
+  const visible=useMemo(()=>rows.filter(r=>!q||(r.name+' '+r.purpose).toLowerCase().includes(q)).sort((a,b)=>order.indexOf(a.group)-order.indexOf(b.group)||String(b.at).localeCompare(String(a.at))||a.name.localeCompare(b.name,'en')),[rows,q]);
   const current=rows.find(r=>r.id===selected),recent=rows.filter(r=>r.at).sort((a,b)=>b.at.localeCompare(a.at)).slice(0,3);
   useEffect(()=>{if(!open)return;setQuery('');setActive(0);input.current?.focus();
     const away=event=>{if(!root.current?.contains(event.target))setOpen(false);};document.addEventListener('mousedown',away);return ()=>document.removeEventListener('mousedown',away);},[open]);

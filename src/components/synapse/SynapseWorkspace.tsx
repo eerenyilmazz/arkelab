@@ -144,7 +144,7 @@ export function SynapseWorkspace({ projectId, projectName = 'ArkeLab', company, 
           <div className="syn-roster-list">
             {teamRoles.map((role: any) => { const live = runningSessions.find((session) => session.roleId === role.id); return (
               <button key={role.id} type="button" className={live ? 'is-selected' : ''} disabled={!live} onClick={() => live && onActiveSession?.(live)}>
-                <span className="syn-roster-avatar">{role.name.slice(0, 2).toLocaleUpperCase('tr')}<i /></span>
+                <span className="syn-roster-avatar">{role.name.slice(0, 2).toLocaleUpperCase('en')}<i /></span>
                 <span><strong>{role.name}</strong><small>{role.description || role.id}</small><em><i />{live ? 'Live terminal' : 'Ready'}</em></span>
                 <b>{live ? '●' : '○'}</b>
               </button>

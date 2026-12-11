@@ -9,7 +9,7 @@ import './company-page.css';
 const emptyResources = () => ({ skills: [], hooks: [], workflows: [] });
 const newRecord = () => ({ name: '', purpose: '', rules: '', docs: [], resources: emptyResources(), models: { codex: { model: 'gpt-6.1-sol', effort: 'medium' }, claude: { model: 'claude-sonnet-5', effort: 'medium' } }, preferredProvider: 'codex', parentId: null, deliverables: '', suggestedRoleIds: [] });
 const tabs = [['overview', 'Overview'], ['project-team', 'This project'], ['role', 'Roles'], ['template', 'Templates'], ['addon', 'Add-on packages'], ['company', 'ArkeLab rules']];
-const resourceNames = { skills: 'Skill’ler', hooks: 'Hook’lar', workflows: 'Workflows' };
+const resourceNames = { skills: 'Skills', hooks: 'Hooks', workflows: 'Workflows' };
 const kindName = { role: 'role', template: 'template', addon: 'add-on package' };
 
 function TemplateBranch({ node, selected, onSelect, roles }) {

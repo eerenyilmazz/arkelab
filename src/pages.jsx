@@ -47,7 +47,7 @@ export function PackageOperations({ state, project, call, update }) {
           onChange={(e) => setType(e.target.value)}
         >
           <option value="editorconfig">{msg("m_18295aebef2faa0e")}</option>
-          <option value="html-lang-tr">{msg("m_3cf0ba8b1c28867d")}</option>
+          <option value="html-lang-en">{msg("m_3cf0ba8b1c28867d")}</option>
         </select>
         <button
           disabled={!project}

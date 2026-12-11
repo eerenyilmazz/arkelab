@@ -606,7 +606,7 @@ class Services {
     try {
       fs.writeFileSync(
         path.join(destination, "index.html"),
-        `<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${name}</title><style>body{margin:0;background:#191918;color:#e9e6df;font:20px system-ui;display:grid;place-content:center;min-height:100vh}h1{font-size:64px;letter-spacing:-.04em}a{color:#d6a584}</style><main><p>A fresh start.</p><h1>${name}</h1><p>Made with ArkeLab. Bring your idea to life.</p></main></html>`,
+        `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${name}</title><style>body{margin:0;background:#191918;color:#e9e6df;font:20px system-ui;display:grid;place-content:center;min-height:100vh}h1{font-size:64px;letter-spacing:-.04em}a{color:#d6a584}</style><main><p>A fresh start.</p><h1>${name}</h1><p>Made with ArkeLab. Bring your idea to life.</p></main></html>`,
         { flag: "wx" },
       );
       fs.writeFileSync(

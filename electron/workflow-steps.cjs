@@ -80,7 +80,7 @@ async function preflight(h) {
   if (dirty.length) { red++; out.bad(`The working tree is not clean (${dirty.length} changes)`); } else out.ok("Working tree clean");
   if (await h.optional(["rev-parse", "--verify", "refs/remotes/origin/main"])) {
     const [ahead, behind] = ((await h.optional(["rev-list", "--left-right", "--count", "HEAD...origin/main"])) || "0 0").split(/\s+/).map(Number);
-    if (behind) { red++; out.bad(`origin/main’in ${behind} commits behind`); } else out.ok(`Up to date with origin/main (${ahead} commits ahead)`);
+    if (behind) { red++; out.bad(`${behind} commits behind origin/main`); } else out.ok(`Up to date with origin/main (${ahead} commits ahead)`);
     if (await h.optional(["diff", "--name-only", "HEAD", "origin/main", "--", "package-lock.json"])) out.note("package-lock.json changed on main; npm ci is needed after updating");
   } else out.note("origin/main not found; run fetch first");
   const branch = await h.optional(["symbolic-ref", "--short", "HEAD"]);
@@ -120,7 +120,7 @@ async function handoff(services, record, h) {
     `Branch: ${(await h.optional(["symbolic-ref", "--short", "HEAD"])) || "-"} · Commit: ${(await h.optional(["log", "-1", "--pretty=%h %s"])) || "-"}`,
     "", "## Working tree", "```", (await section(["status", "--short", "--branch"])) || "clean", "```",
     "", "## Change summary (relative to HEAD)", "```", (await section(["diff", "--stat", "HEAD"])) || "no changes", "```",
-    "", "## Son commit’ler", ...((await section(["log", "-5", "--pretty=- %h %s (%ar)"])).split("\n")),
+    "", "## Recent commits", ...((await section(["log", "-5", "--pretty=- %h %s (%ar)"])).split("\n")),
     "", "## Open tasks", ...(open.length ? open.map((t) => `- ${taskLabel(t)} ${String(t.title || "").replace(/^[A-Z][A-Z0-9]+-\d+ · /, "")} · ${t.status}${t.assignee ? " · " + t.assignee : ""}`) : ["- none"]),
     "", "## Recent workflow runs", ...(runs.length ? runs.map((r) => `- ${r.name} · ${r.status} · ${r.startedAt}`) : ["- none"]),
     "",

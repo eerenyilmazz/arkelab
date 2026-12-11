@@ -27,7 +27,7 @@ function JiraQuickPeople({ id, issueKey, call, choose, value }) {
       <button type="button" aria-pressed={!value} onClick={() => choose(null)}>
         <CircleUserRound size={17} />{msg("m_cc19f1a03fc0d372")}</button>
       {(people || []).map(person => <button type="button" key={person.id} aria-pressed={person.id === value} onClick={() => choose(person)}>
-        <span className="tb-quick-initial">{person.name.slice(0, 1).toLocaleUpperCase('tr')}</span>
+        <span className="tb-quick-initial">{person.name.slice(0, 1).toLocaleUpperCase('en')}</span>
         <span>{person.name}</span>
       </button>)}
       {people?.length === 0 && query.trim() && <small role="status">{msg("m_3dca243b1b43d77f")}</small>}

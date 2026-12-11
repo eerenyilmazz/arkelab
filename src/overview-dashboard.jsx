@@ -28,7 +28,7 @@ const startOfDay = (value) => {
 function ago(value) {
   const minutes = Math.round((Date.now() - new Date(value).getTime()) / 60000);
   if (!Number.isFinite(minutes)) return "";
-  const format = new Intl.RelativeTimeFormat("tr", { numeric: "auto" });
+  const format = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
   if (minutes < 60) return format.format(-minutes, "minute");
   if (minutes < 1440) return format.format(-Math.round(minutes / 60), "hour");
   return format.format(-Math.round(minutes / 1440), "day");

@@ -87,7 +87,7 @@ export function GithubAccount({ call, allowed, onBack, disconnect, device, Butto
           <Button disabled={busy} onPress={() => run("setSync", { projectId: repo.projectId, enabled: !repo.sync }, refresh)}>
             {repo.sync ? "Turn off sync" : "Turn on sync"}
           </Button>
-          <Button disabled={busy || !repo.sync} onPress={() => run("sync", { projectId: repo.projectId }, () => setNotice("GitHub branches updated."))}>GitHub’dan al</Button>
+          <Button disabled={busy || !repo.sync} onPress={() => run("sync", { projectId: repo.projectId }, () => setNotice("GitHub branches updated."))}>Get from GitHub</Button>
           {repo.admin && repo.visibility === "private" && <Button disabled={busy} onPress={() => run("team", { projectId: repo.projectId }, setTeam)}>Repository team</Button>}
           {team && <>
             <Text style={styles.text}>Organization and team permissions are managed on GitHub.</Text>
