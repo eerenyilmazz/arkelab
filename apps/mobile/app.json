@@ -1,0 +1,65 @@
+{
+  "expo": {
+    "name": "ArkeLab Mobile",
+    "slug": "arkelab-mobile",
+    "version": "1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./assets/adaptive-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#191918"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "lab.arke.mobile",
+      "appleTeamId": "YX58DDU9X9",
+      "icon": "./assets/icon.png",
+      "buildNumber": "2612.9.1",
+      "infoPlist": {
+        "CFBundleDisplayName": "ArkeLab",
+        "NSAppTransportSecurity": {
+          "NSAllowsArbitraryLoads": false,
+          "NSAllowsLocalNetworking": true,
+          "NSExceptionDomains": {
+            "ts.net": {
+              "NSIncludesSubdomains": true,
+              "NSExceptionAllowsInsecureHTTPLoads": true
+            }
+          }
+        }
+      }
+    },
+    "android": {
+      "package": "lab.arke.mobile",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#191918"
+      }
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-status-bar",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "ArkeLab wants to access your camera to scan the pairing QR code."
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          },
+          "ios": {
+            "deploymentTarget": "18.1"
+          }
+        }
+      ],
+      "./plugins/with-scene-lifecycle",
+      "./plugins/with-local-notifications"
+    ],
+    "icon": "./assets/icon.png"
+  }
+}

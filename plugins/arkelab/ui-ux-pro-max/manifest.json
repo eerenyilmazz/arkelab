@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "ui-ux-pro-max",
+  "name": "UI/UX Pro Max",
+  "author": "arkelab",
+  "type": "skill",
+  "summary": "Produces professional UI design with a database of styles, palettes, fonts, charts and UX guidelines.",
+  "trigger": "When designing a new screen, component, color, typography or layout.",
+  "mode": "on-demand",
+  "pros": "A searchable style, palette and font database; consistent, professional design suggestions.",
+  "cons": "Requires Python and the package is a few megabytes; unnecessary for small text and logic work.",
+  "file": "SKILL.md",
+  "link": {
+    "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "ref": "d14efff8ed1faa4187f004f79926f428c8074ec7",
+    "path": ".claude/skills/ui-ux-pro-max",
+    "digest": "82ac0185132c21b3d6653f4866642aad60bb8b8ebeffe67874e342594c6f540e"
+  }
+}

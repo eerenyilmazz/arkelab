@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "impeccable",
+  "name": "Impeccable",
+  "author": "arkelab",
+  "type": "skill",
+  "summary": "A frontend design language: polish, audit and critique commands that catch bad design patterns.",
+  "trigger": "When polishing, auditing or critiquing an existing UI.",
+  "mode": "on-demand",
+  "pros": "Catches design mistakes and inconsistency systematically; polish, audit and critique commands are ready.",
+  "cons": "Runs a context script at the start; unnecessary for non-design work.",
+  "file": "SKILL.md",
+  "link": {
+    "repo": "pbakaus/impeccable",
+    "ref": "936867543ac2576920d663cc9803597f6044f3ac",
+    "path": ".claude/skills/impeccable",
+    "digest": "298c05baf104a644e8c4351f184df589dda6d152321cf82443b35db4a0b471cd"
+  }
+}

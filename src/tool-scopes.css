@@ -1,0 +1,56 @@
+.tool-scopes { display: grid; gap: 16px; }
+.tool-scopes h2, .tool-scopes h3, .tool-scopes h4 { margin: 0; }
+.tool-scopes .ts-head p { margin: 4px 0 10px; color: var(--muted, #a4a49b); }
+.tool-scopes .ts-steps { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 0; list-style: none; font-size: 13px; color: var(--muted, #a4a49b); }
+.tool-scopes .ts-steps b, .tool-scopes .ts-panel > h3 b, .tool-scopes .ts-toolbar h3 b { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 6px; border-radius: 50%; background: var(--ink, #e9e7e1); color: var(--ground, #191918); font-size: 12px; }
+.tool-scopes .ts-panel { display: grid; gap: 12px; padding: 16px; border: 1px solid var(--border, #343431); border-radius: 10px; background: var(--panel, #20201e); }
+.tool-scopes .ts-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.tool-scopes .ts-toolbar h3 small { margin-left: 8px; color: var(--muted, #a4a49b); font-weight: 400; }
+.tool-scopes .scope-target { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tool-scopes .scope-target select { min-width: 220px; }
+.tool-scopes .screen-tabs button small { display: block; margin-top: 2px; color: var(--muted, #a4a49b); font-size: 11px; }
+.scope-sharing { margin: 0; padding: 8px 12px; border: 1px solid var(--border, #343431); border-radius: 6px; font-size: 12px; }
+.scope-sharing.shared { border-color: var(--copper, #d6a584); }
+.tool-scopes .ts-filter { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tool-scopes .ts-filter input[type="search"] { flex: 1 1 220px; min-width: 0; }
+.tool-scopes .chips { display: inline-flex; border: 1px solid var(--border, #343431); border-radius: 6px; overflow: hidden; }
+.tool-scopes .chips button { border: 0; border-radius: 0; background: transparent; }
+.tool-scopes .chips button[aria-pressed="true"] { background: var(--ink, #e9e7e1); color: var(--ground, #191918); }
+.tool-scopes .author-toggles { padding: 8px 12px; border: 1px dashed var(--border, #343431); border-radius: 8px; }
+.tool-scopes .author-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 13px; }
+.tool-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; padding: 12px 14px; border: 1px solid var(--border, #343431); border-radius: 9px; background: var(--ground, #191918); }
+.tool-card-main { display: grid; gap: 4px; min-width: 0; }
+.tool-card-main p { margin: 0; }
+.tool-card-main small { color: var(--muted, #a4a49b); font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+.tool-title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.tool-state { padding: 1px 8px; border: 1px solid var(--border, #343431); border-radius: 6px; font-size: 11px; }
+.tool-state.on { color: var(--positive, #b6c7aa); border-color: var(--positive, #b6c7aa); }
+.tool-scopes .badge { padding: 1px 7px; border-radius: 6px; background: var(--border, #343431); font-size: 11px; color: var(--muted, #a4a49b); }
+.tool-scopes .badge.warn, .tool-scopes .warn { color: var(--copper, #d6a584); }
+.tool-more { margin-top: 4px; }
+.tool-more summary { cursor: pointer; font-size: 12px; color: var(--muted, #a4a49b); }
+.tool-more dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; margin: 8px 0; font-size: 12px; }
+.tool-more dt { color: var(--muted, #a4a49b); }
+.tool-more dd { margin: 0; overflow-wrap: anywhere; }
+.tool-actions { display: flex; gap: 8px; }
+.tool-choice { display: inline-flex; align-self: start; border: 1px solid var(--border, #343431); border-radius: 6px; overflow: hidden; }
+.tool-choice button { border: 0; border-radius: 0; background: transparent; }
+.tool-choice button[aria-pressed="true"] { background: var(--ink, #e9e7e1); color: var(--ground, #191918); }
+.tool-scopes .tool-add { display: grid; gap: 12px; padding: 14px; border: 1px solid var(--copper, #d6a584); border-radius: 10px; }
+.tool-scopes .tool-add label, .tool-scopes .tool-add fieldset { display: grid; gap: 4px; font-size: 13px; }
+.tool-scopes .tool-add fieldset { margin: 0; padding: 10px 12px; border: 1px solid var(--border, #343431); border-radius: 8px; }
+.tool-scopes .tool-add legend { padding: 0 6px; font-size: 12px; color: var(--muted, #a4a49b); }
+.tool-scopes .tool-add small { color: var(--muted, #a4a49b); font-size: 11px; }
+.tool-scopes .tool-add .radio { display: flex; gap: 8px; align-items: center; }
+.tool-scopes .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.tool-scopes .type-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.tool-scopes .type-card { display: grid; gap: 2px; padding: 10px; border: 1px solid var(--border, #343431); border-radius: 8px; cursor: pointer; }
+.tool-scopes .type-card.selected { border-color: var(--ink, #e9e7e1); background: var(--panel, #20201e); }
+.tool-scopes .type-card input { position: absolute; opacity: 0; pointer-events: none; }
+.tool-scopes .type-card:focus-within { outline: 2px solid var(--ink, #e9e7e1); }
+.tool-scopes .form-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.tool-scopes .tool-apply p { margin: 0; color: var(--muted, #a4a49b); font-size: 13px; }
+.tool-scopes .agent-picks { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; }
+.tool-scopes .config-plan { padding: 16px; border: 1px solid var(--border, #343431); border-radius: 10px; }
+.tool-scopes .ts-notice { min-height: 1.2em; margin: 0; }
+@media (max-width: 700px) { .tool-card { grid-template-columns: 1fr; } }

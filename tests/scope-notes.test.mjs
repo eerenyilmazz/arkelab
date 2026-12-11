@@ -1,0 +1,31 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url),{Services}=require('../electron/services.cjs'),notes=require('../electron/scope-notes.cjs');
+test('scope MD inherits only the ArkeLab-wide note and never indexes nested sibling projects',async t=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'arke-scope-'));t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+ const source=path.join(root,'source');fs.mkdirSync(source);
+ const s=new Services(path.join(root,'data/state.json')),p=s.addProject(source);
+ const nested=path.join(source,'other');fs.mkdirSync(nested);fs.writeFileSync(path.join(nested,'sibling.md'),'excluded-sibling');const sibling=s.addProject(nested);
+ for(const [type,id,purpose] of [['global','arkelab','global-rule'],['project',p.id,'project-rule'],['project',sibling.id,'excluded-project']])notes.save(s,type,id,{purpose,rules:purpose});
+ const md=notes.markdown(s,p.id);for(const term of ['global-rule','project-rule'])assert.ok(md.includes(term));
+ assert.doesNotMatch(md,/excluded-/);
+ assert.ok(!s.projectScan(p.id).files.includes('other/sibling.md'));
+ assert.throws(()=>s.fileRead(p.id,'other/sibling.md'),/another project/);
+ assert.equal((await s.contextSearchAsync(p.id,'excluded')).results.length,0);
+ assert.equal((await s.contextSearchAsync(p.id,'project-rule')).results.length,1);
+ assert.throws(()=>notes.save(s,'project','missing',{purpose:'x',rules:''}),/not found/);
+ assert.throws(()=>notes.save(s,'studio','web',{purpose:'x',rules:''}),/not found/);
+});
+test('research is explicitly invoked, sends only supplied keywords and reports GitHub failures',async t=>{
+ const s={data:{projects:[{id:'p',name:'Project'}]}};
+ let requests=[];const original=globalThis.fetch;
+ t.after(()=>{globalThis.fetch=original;});
+ globalThis.fetch=async url=>{requests.push(url);return {ok:true,json:async()=>({items:[{full_name:'example/skill',html_url:'https://github.com/example/skill',stargazers_count:123,pushed_at:'2026-10-21',license:{spdx_id:'MIT'},description:'Example'}]})};};
+ assert.equal(requests.length,0);
+ const result=await notes.research(s,'project','p','react design');assert.equal(requests.length,3);assert.equal(result.results[0].items[0].stars,123);assert.ok(requests.every(url=>decodeURIComponent(url).includes('stars:>=50')));
+ globalThis.fetch=async()=>({ok:false,status:403});assert.equal((await notes.research(s,'project','p','react')).errors.length,3);
+});

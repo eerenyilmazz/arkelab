@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "taste-skill",
+  "name": "Taste skill",
+  "author": "arkelab",
+  "type": "skill",
+  "summary": "Sets an art direction for web, product pages, panels and app screens; checks the result in a real browser.",
+  "trigger": "When designing a page or screen that needs visual identity, layout and art direction.",
+  "mode": "on-demand",
+  "pros": "Offers researched directions and real-browser checks instead of a generic-looking UI.",
+  "cons": "Requires Node and the package is large; unnecessary for small text or logic changes.",
+  "file": "SKILL.md",
+  "link": {
+    "repo": "Leonxlnx/taste-skill",
+    "ref": "12af471f627f866411b4bd785b19646d3672784c",
+    "path": "skills/taste-skill",
+    "digest": "9a5037029dbf0158ab4330459e6a452681d284de0ae05c150b70179f3a9b732c"
+  }
+}

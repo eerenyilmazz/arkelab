@@ -1,0 +1,5 @@
+# ArkeLab — templates
+
+- When the user says "turn this job into a template", review the related source files. Suggest the details that would change in another project, like the project/company name, title or URL; ask about what is unclear. Don't include secrets/personal data, and don't blindly turn every text into a variable.
+- Prepare the draft with reuse.propose {name,mode:"template",paths:[relative source files],parameters:{companyName:{type:"string",default:"current value in the file"}}}. Review the files and parameters; if the user asked to save, save to the library with reuse.save {id:proposalId}. The user may also review it on the Templates screen. Don't say it was saved before saving finishes.
+- Use mode:"snapshot" to keep code exactly as it is. reuse.export returns a generator Node.js script; you can write it to the requested project file with file.write. On later uses the script asks the questions; no model is called. Binary/dependency/build files are not supported; this is not a full project backup. Use packages.list to choose a template, package.plan to apply it and package.apply with the reviewed hash.

@@ -1,0 +1,38 @@
+.wf-picker{position:relative;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 4px}
+.wf-trigger{display:flex;align-items:center;gap:11px;min-width:260px;max-width:100%;padding:10px 14px;text-align:left;border:1px solid #3a3b35;border-radius:12px;background:linear-gradient(135deg,#2a2b26,#21221f);transition:border-color .2s,box-shadow .2s,transform .15s}
+.wf-trigger:hover{border-color:#5a5b52;transform:translateY(-1px)}
+.wf-trigger[aria-expanded=true]{border-color:var(--accent);box-shadow:0 0 0 3px #d6a58422}
+.wf-trigger-text{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.wf-trigger-text strong{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wf-trigger-text small{font-size:10px;color:var(--muted)}
+.wf-chev{color:var(--muted);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.wf-trigger[aria-expanded=true] .wf-chev{transform:rotate(180deg)}
+.wf-dot-s{flex:0 0 auto;width:9px;height:9px;border-radius:50%;background:#55564e;box-shadow:0 0 0 3px #55564e22}
+.wf-dot-s[data-state=passed]{background:#8fb67a;box-shadow:0 0 0 3px #8fb67a2a}
+.wf-dot-s[data-state=failed],.wf-dot-s[data-state=interrupted]{background:#e58c72;box-shadow:0 0 0 3px #e58c722a}
+.wf-dot-s[data-state=running],.wf-dot-s[data-state=cancelling]{background:#ecc67a;box-shadow:0 0 0 3px #ecc67a2a;animation:wf-ping 1.3s ease-in-out infinite}
+.wf-recent{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.wf-recent-chip{display:inline-flex;align-items:center;gap:8px;max-width:210px;padding:7px 12px;border:1px solid #34352f;border-radius:999px;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#20211e;transition:background .2s,border-color .2s,transform .15s}
+.wf-recent-chip:hover{background:#2a2b26;transform:translateY(-1px)}
+.wf-recent-chip[aria-pressed=true]{border-color:var(--accent);background:#30291f;color:#f0d9bf}
+.wf-total{display:inline-flex;align-items:center;gap:5px;margin-left:auto;font-size:10px;color:var(--muted);border:1px solid #34352f;border-radius:999px;padding:3px 9px}
+.wf-pop{position:absolute;z-index:30;left:0;top:calc(100% + 8px);width:min(520px,100%);border:1px solid #45463f;border-radius:14px;background:#1f201d;box-shadow:0 24px 60px -18px #000c,0 0 0 1px #ffffff08;overflow:hidden;transform-origin:top left;animation:wf-pop-in .18s cubic-bezier(.2,.8,.2,1)}
+.wf-search{display:flex;align-items:center;gap:9px;padding:11px 14px;border-bottom:1px solid #34352f;color:var(--muted)}
+.wf-search input{flex:1;border:0;outline:0;background:transparent;color:var(--ink);font-size:13px;padding:0;min-height:0}
+.wf-pop ul{list-style:none;margin:0;padding:6px;max-height:360px;overflow-y:auto;scrollbar-width:thin}
+.wf-group{padding:10px 10px 5px;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.wf-option{position:relative;display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:9px;cursor:pointer;transition:background .12s}
+.wf-option.is-active{background:#2c2d28}
+.wf-option[aria-selected=true]{box-shadow:inset 2px 0 0 var(--accent)}
+.wf-option-text{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.wf-option-text strong{font-size:12px;font-weight:550;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wf-option-text small{font-size:10px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wf-option-meta{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.wf-option-meta small{font-size:10px;color:var(--muted)}
+.wf-option-meta em{font-style:normal;font-size:9px;color:#e8d58a;border:1px solid #5c5230;border-radius:999px;padding:1px 7px;background:#2d2a1a}
+.wf-option-meta [data-state=passed]{color:#bbcea8}.wf-option-meta [data-state=failed],.wf-option-meta [data-state=interrupted]{color:#edb39d}.wf-option-meta [data-state=running]{color:#dcc198}
+.wf-check{color:var(--accent);flex:0 0 auto}
+.wf-none{padding:18px;text-align:center;font-size:12px;color:var(--muted)}
+@keyframes wf-pop-in{from{opacity:0;transform:translateY(-6px) scale(.98)}}
+@keyframes wf-ping{50%{box-shadow:0 0 0 6px #ecc67a00}}
+@media(prefers-reduced-motion:reduce){.wf-pop,.wf-dot-s{animation:none!important}.wf-trigger,.wf-recent-chip,.wf-chev{transition:none!important}}

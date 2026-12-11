@@ -1,0 +1,96 @@
+.svc-page{max-width:1080px;min-width:0}
+.svc-page-head{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
+.svc-tabs{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--border);border-radius:999px;background:var(--panel)}
+.svc-tabs button{border:0;border-radius:999px;padding:6px 14px;min-height:0;white-space:nowrap;color:var(--muted)}
+.svc-tabs button[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--ink)}
+.svc-lead{flex:1 1 280px;min-width:0;color:var(--muted);margin:0;font-size:12px}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px;margin-top:18px;align-items:start}
+.svc-column{display:grid;gap:16px;min-width:0}
+.svc-card{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;border:1px solid var(--border);border-radius:14px;padding:18px;background:var(--panel);min-width:0}
+.svc-head{display:flex;align-items:center;gap:12px}
+.svc-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);flex-shrink:0}
+.svc-title{flex:1;min-width:0;display:grid;gap:2px}
+.svc-title strong{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.svc-title small{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.svc-status{font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid var(--border);color:var(--muted);white-space:nowrap}
+.svc-status.ok{color:var(--positive);border-color:color-mix(in srgb,var(--positive) 40%,var(--border))}
+.svc-status.bad{color:#e49084;border-color:#e4908466}
+.svc-icon-button{border:0;padding:6px;color:var(--muted)}
+.svc-icon-button .spin{animation:svc-spin 1s linear infinite}
+@keyframes svc-spin{to{transform:rotate(360deg)}}
+.svc-alert{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0;padding:9px 12px;border-radius:10px;background:#e490841a;color:#f0b4aa}
+.svc-alert span{color:var(--muted)}
+.svc-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:8px}
+.svc-stat{display:grid;gap:2px;padding:10px 12px;border:1px solid var(--border);border-radius:10px}
+.svc-stat strong{font-size:20px;font-weight:600}
+.svc-stat small{color:var(--muted);font-size:11px}
+.svc-stat.doing strong{color:var(--accent)}
+.svc-stat.done strong{color:var(--positive)}
+.svc-stat.warn strong{color:var(--accent)}
+.svc-stat.bad strong{color:#e49084}
+.svc-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr)}
+.svc-list li{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--border)}
+.svc-list a{flex:1;min-width:0;display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+.svc-list a:hover span{color:var(--accent)}
+.svc-list code{flex-shrink:0;font-size:11px;color:var(--muted)}
+.svc-list a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.svc-chip{flex-shrink:0;font-size:11px;padding:2px 8px;border-radius:999px;background:#ffffff0d;color:var(--muted);white-space:nowrap}
+.svc-chip.doing{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
+.svc-chip.done{background:color-mix(in srgb,var(--positive) 16%,transparent);color:var(--positive)}
+.svc-chip.bad{background:#e490841f;color:#e49084}
+.svc-note{color:var(--muted);font-size:11px}
+.svc-pending{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:12px;border-radius:10px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--border))}
+.svc-pending h4{margin:0;font-size:12px}
+.svc-pending-row{display:flex;align-items:center;gap:8px}
+.svc-pending-row>span{flex:1;min-width:0;display:grid}
+.svc-pending-row small{color:var(--muted)}
+.svc-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.svc-link{margin-left:auto;display:inline-flex;align-items:center;gap:5px;color:var(--accent);text-decoration:none;font-size:12px}
+.svc-more{border-top:1px solid var(--border);padding-top:10px}
+.svc-more summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--muted);list-style:none}
+.svc-more summary::-webkit-details-marker{display:none}
+.svc-more[open] summary svg{transform:rotate(180deg)}
+.svc-more>div{margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.svc-empty{justify-items:start}
+.svc-empty.open{justify-items:stretch}
+.svc-form{display:grid;gap:10px}
+.svc-form label{display:grid;gap:5px;color:var(--muted);font-size:12px}
+.svc-form input{width:100%}
+.svc-form-row{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}
+.svc-inline-link{justify-self:start;border:0;padding:0;color:var(--accent);font-size:11px;gap:4px;margin-top:-2px}
+.svc-form-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.svc-ok{margin:0;color:var(--positive)}
+@media (max-width:640px){.svc-grid{grid-template-columns:1fr}.svc-form-row{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.svc-icon-button .spin{animation:none}}
+
+
+.github-account-layout{display:grid;grid-template-columns:minmax(275px,2fr) minmax(0,3fr);gap:16px;align-items:start;margin:14px 0 26px;max-width:1150px}
+.github-account-card,.github-repository-card{align-content:start;min-width:0}
+.github-account-card:only-child{grid-column:1/-1;max-width:440px}
+.github-repository-card .github-mark{background:var(--raised,var(--panel));border:1px solid var(--border)}
+.github-team-status{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;padding:8px 10px;border:1px solid var(--border);border-radius:8px}
+.github-team-status span{display:flex;align-items:center;gap:6px;min-width:0;overflow-wrap:anywhere;font-size:11px;color:var(--muted)}
+.github-team-status svg,.github-repository-row > svg{flex:none;color:var(--muted)}
+.github-account-card .github-connect{justify-self:start}
+.github-repository-row{display:grid;grid-template-columns:18px minmax(0,1fr) auto;align-items:center;gap:10px;padding:9px 6px;border-bottom:1px solid var(--border)}
+.github-repository-row:last-child{border-bottom:0}
+.github-more-repositories{margin-top:8px}
+.github-repository-row button{padding:6px 10px;font-size:11px}
+.github-repository-name{display:grid;min-width:0;gap:2px}
+.github-repository-name strong,.github-repository-name small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.github-repository-name small{color:var(--muted)}
+@container arkeshell (max-width: 730px){.github-account-layout{grid-template-columns:minmax(0,1fr)}}
+
+.github-account-card .github-mark{background:var(--raised,var(--panel));color:var(--ink);border:1px solid var(--border)}
+.github-account-card .svc-status,.github-actions button{display:inline-flex;align-items:center;gap:7px}
+.github-actions,.github-filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.github-actions span{color:var(--muted)}
+.github-filters{padding:0}
+.github-filters label{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px;flex:1 1 180px}
+.github-filters input,.github-filters select{grid-column:1/-1;min-width:0;width:100%}
+.github-repositories{max-height:430px;overflow:auto;min-width:0}
+.github-account-card details button{margin-top:8px}
+.github-member-panel{padding-top:12px;border-top:1px solid var(--border)}
+.github-member-panel summary svg{vertical-align:middle;margin-right:5px}
+.github-member-content{display:grid;gap:10px;padding-top:8px}
+.github-member-content .github-filters{padding-top:0;border-top:0}

@@ -1,0 +1,66 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url);
+const {reuseRequest,writeReuseRequest}=require('../electron/session-reuse.cjs');
+const {prepareAgentProject}=require('../electron/agent-bootstrap.cjs');
+const {Services}=require('../electron/services.cjs');
+test('reuse requests target only the selected live agent owned by the active profile',()=>{
+  const owner={},other={},writes=[];
+  const terminals=new Map(['first','second'].map(id=>[id,{owner,session:{status:'running',provider:'codex'},proc:{write:data=>writes.push({id,data})}}]));
+  writeReuseRequest(terminals,owner,'second','template');
+  assert.equal(writes.length,1);assert.equal(writes[0].id,'second');
+  assert.match(writes[0].data,/reuse.export/);assert.match(writes[0].data,/mode="template"/);
+  assert.ok(writes[0].data.startsWith('\x1b[200~'));assert.ok(writes[0].data.endsWith('\x1b[201~'));
+  assert.ok(!writes[0].data.includes('\r'));
+  assert.match(reuseRequest('snapshot'),/mode="snapshot"/);
+  assert.doesNotMatch(reuseRequest('snapshot'),/reuse.export/);
+  assert.throws(()=>writeReuseRequest(terminals,other,'second','template'),/session/);
+  terminals.get('first').session.provider='shell';
+  assert.throws(()=>writeReuseRequest(terminals,owner,'first','template'),/session/);
+  terminals.get('second').session.status='closed';
+  assert.throws(()=>writeReuseRequest(terminals,owner,'second','snapshot'),/session/);
+  assert.throws(()=>reuseRequest('all'),/type/);
+});
+test('automatic agent setup preserves custom instructions and is idempotent',t=>{
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),'arke-agent-setup-'));
+  t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+  const folder=path.join(root,'source');fs.mkdirSync(folder);
+  fs.writeFileSync(path.join(folder,'package.json'),JSON.stringify({name:'fixture',scripts:{dev:'vite',test:'node --test',build:'vite build'}}));
+  fs.writeFileSync(path.join(folder,'AGENTS.md'),'# Custom rule\nUse existing components.\n');
+  const services=new Services(path.join(root,'data/state.json'));
+  const project=services.addProject(folder);
+  prepareAgentProject(services,project.id);
+  assert.notEqual(services.data.preferences.agentTools,true);
+  assert.ok(!services.aiToolsList(project.id,'codex').servers.some(server=>server.name==='arkelab'));
+  const files=['arkelab.project.json','arkelab-context.md','AGENTS.md','CLAUDE.md','GEMINI.md'];
+  const before=files.map(file=>fs.readFileSync(path.join(folder,file),'utf8'));
+  assert.match(before[2],/Use existing components/);
+  assert.equal(JSON.parse(before[0]).commands.start.name,'dev');
+  prepareAgentProject(services,project.id);
+  assert.deepEqual(files.map(file=>fs.readFileSync(path.join(folder,file),'utf8')),before);
+  services.preferences({agentTools:true,agentToolPermissions:['git-read']});
+  prepareAgentProject(services,project.id,'codex');
+  assert.ok(services.aiToolsList(project.id,'codex').servers.some(server=>server.name==='arkelab'));
+  assert.ok(!services.aiToolsList(project.id,'claude').servers.some(server=>server.name==='arkelab'));
+  assert.deepEqual(services.data.preferences.agentToolPermissions,['git-read']);
+});
+
+test('lean shared guidance routes to optional skills and protects edited reference files',t=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'arke-guide-'));t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+ const source=path.join(root,'source');fs.mkdirSync(source);const services=new Services(path.join(root,'data/state.json')),project=services.addProject(source);
+ prepareAgentProject(services,project.id);
+ const read=name=>fs.readFileSync(path.join(source,name),'utf8'),guide=read('arkelab-context.md');
+ assert.ok(guide.length<4500,'core context stays compact');assert.match(guide,/arkelab-scope\.md/);assert.doesNotMatch(guide,/^@/m);assert.ok(!guide.includes('<!-- arkelab:publishing-policy:start -->'),'policy is not duplicated into context');
+ for(const file of ['AGENTS.md','CLAUDE.md','GEMINI.md']){assert.match(read(file),/arkelab-context.md/);}
+ const resources=require('../electron/agent-guidance.cjs').resources;
+ for(const [name,content] of Object.entries(resources))assert.equal(read(name),content);
+ assert.match(guide,/skills\/debugging\/SKILL.md/);assert.match(guide,/skills\/skill-creator\/SKILL.md/);
+ assert.ok(!guide.includes('timeoutSeconds'),'workflow detail is lazy');assert.match(read('arkelab-agent/references/routines.md'),/timeoutSeconds/);
+ const target='arkelab-agent/references/routines.md';fs.appendFileSync(path.join(source,target),'\nMy workflow convention.\n');
+ prepareAgentProject(services,project.id);assert.match(read(target),/My workflow convention/);
+ const missing='arkelab-agent/skills/debugging/SKILL.md';fs.unlinkSync(path.join(source,missing));prepareAgentProject(services,project.id);assert.equal(read(missing),resources[missing]);
+});

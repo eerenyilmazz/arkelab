@@ -1,0 +1,474 @@
+/* Breakpoints stay aligned with src/shell/shell-layout.mjs:
+   rail below 1100, drawer below 760, stack below 720. */
+.brandRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+.brandRow :global(.brand) {
+  flex: 1;
+  min-width: 0;
+  padding-bottom: 12px;
+}
+.profileCard {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+}
+.profileHit {
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-start;
+  gap: 10px;
+  border: 0;
+  background: transparent;
+  padding: 8px 4px 8px 7px;
+  text-align: left;
+}
+.profileHit:hover,
+.profileHit:focus-visible {
+  background: transparent;
+}
+.profileHit > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+}
+.profileAvatar { position: relative; }
+.profileAvatar > img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.profileAvatar[data-github-connected="true"]::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: -3px;
+  inset-block-end: -3px;
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--ground);
+  border-radius: 50%;
+  background: var(--positive);
+}
+.profileHit .githubStatus { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.profileMenuButton {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  flex-shrink: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 0;
+}
+.profileMenu {
+  position: absolute;
+  z-index: 6;
+  top: calc(100% + 4px);
+  right: 0;
+  min-width: 196px;
+  padding: 4px;
+  background: #232320;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: 0 12px 32px #0008;
+}
+.profileMenu button {
+  width: 100%;
+  justify-content: flex-start;
+  border: 0;
+  background: transparent;
+  padding: 8px 10px;
+  font-size: 12px;
+}
+.toggle {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 6px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+.railAdd {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: 2px auto 8px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 0;
+}
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: #0008;
+}
+:global(.sidebar) {
+  width: 238px;
+  transition:
+    width 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    left 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+:global(.sidebar.is-rail) {
+  width: 60px;
+  min-width: 60px;
+  max-width: 60px;
+  padding: 24px 8px 12px;
+}
+:global(.sidebar.is-overlay) {
+  position: fixed;
+  z-index: 30;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  height: 100vh;
+  width: min(238px, calc(100vw - 48px));
+  box-shadow: 12px 0 40px #0008;
+}
+:global(.sidebar.is-overlay.is-collapsed) {
+  left: -260px;
+  pointer-events: none;
+}
+:global(.sidebar.is-rail) .brandRow {
+  flex-direction: column;
+  align-items: center;
+}
+:global(.sidebar.is-rail) .brandRow :global(.brand) {
+  justify-content: center;
+  padding: 0 0 8px;
+}
+:global(.sidebar.is-rail) :global(.mark) {
+  width: 28px;
+  height: 30px;
+}
+:global(.sidebar.is-rail) :global(.brand) > span,
+:global(.sidebar.is-rail) .profileHit > span:not(:global(.avatar)),
+:global(.sidebar.is-rail) .profileMenu,
+:global(.sidebar.is-rail) .profileMenuButton,
+:global(.sidebar.is-rail) :global(.shell-copy),
+:global(.sidebar.is-rail) :global(.project-list),
+:global(.sidebar.is-rail) :global(.count) {
+  display: none;
+}
+:global(.sidebar.is-rail) :global(.scope),
+:global(.sidebar.is-rail) :global(.command),
+:global(.sidebar.is-rail) :global(.sidebar-bottom) > button {
+  justify-content: center;
+  width: 100%;
+  padding-left: 0;
+  padding-right: 0;
+  gap: 0;
+  font-size: 0;
+}
+:global(.sidebar.is-rail) .profileHit {
+  justify-content: center;
+  width: auto;
+  flex: 0 0 auto;
+  padding: 6px 0;
+}
+:global(.sidebar.is-rail) :global(.classic-nav) button {
+  justify-content: center;
+  padding: 6px 0;
+  gap: 0;
+  font-size: 0;
+}
+:global(.sidebar.is-rail) :global(.sidebar-bottom) > button svg,
+:global(.sidebar.is-rail) :global(.classic-nav) button svg,
+:global(.sidebar.is-rail) :global(.command) svg {
+  width: 18px;
+  height: 18px;
+}
+:global(.sidebar.is-rail) :global(.avatar) {
+  width: 28px;
+  height: 28px;
+}
+:global(.sidebar) :global(.scope) {
+  margin-bottom: 8px;
+}
+:global(.sidebar) :global(.command) {
+  margin-bottom: 4px;
+}
+:global(.sidebar) :global(.side-section) {
+  flex: 0 0 auto;
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+  margin: 0;
+}
+:global(.sidebar) :global(.side-section.project-list) {
+  display: flex;
+  flex-direction: column;
+  /* Size to the studios it lists; only shrink (and scroll) when the sidebar runs out of height. */
+  flex: 0 1 auto;
+  min-height: 72px;
+  max-height: none;
+  overflow: auto;
+  margin: 0;
+  padding: 0;
+}
+:global(.sidebar.is-rail) :global(.project-list) {
+  display: none;
+}
+:global(.sidebar) :global(.project-list.is-section-closed) {
+  flex: 0 0 auto;
+}
+:global(.sidebar) :global(.classic-nav) {
+  flex: 0 0 auto;
+  min-height: 0;
+  overflow: visible;
+  margin: 6px 0 0;
+  gap: 1px;
+}
+:global(.sidebar) :global(.classic-nav) button {
+  padding: 4px 10px;
+}
+:global(.sidebar) :global(.sidebar-bottom) {
+  flex-shrink: 0;
+  margin-top: auto;
+  padding-top: 6px;
+}
+:global(.sidebar) :global(.project-list) > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-height: 28px;
+  padding: 0 2px;
+  margin: 0;
+}
+:global(.sidebar) :global(.project-list) > header :global(.tree-section) {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  flex: 1;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  padding: 4px 2px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+}
+:global(.sidebar) :global(.project-list) > header :global(.tree-section) > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+:global(.sidebar) :global(.project-list) > header :global(.tree-section) > svg {
+  flex-shrink: 0;
+  transition: transform 160ms ease-out;
+}
+:global(.sidebar) :global(.project-list) > header :global(.tree-section) > svg:global(.tree-open) {
+  transform: rotate(90deg);
+}
+:global(.sidebar) :global(.project-list) > header > div button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+}
+:global(.project-list.is-section-closed),
+:global(.nav-section.is-section-closed) {
+  min-height: 0;
+  max-height: none;
+  flex: 0 0 auto;
+}
+:global(.tree-section) {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+:global(.shell-copy) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+:global(.shell-drawer-open) {
+  border: 0;
+  padding: 5px;
+  flex-shrink: 0;
+}
+:global(.app),
+:global(main),
+:global(.workarea),
+:global(.canvas),
+:global(.topbar) {
+  min-width: 0;
+  max-width: 100%;
+}
+:global(.canvas) {
+  container: arkeshell / inline-size;
+}
+:global(.topbar) > div,
+:global(.page-heading),
+:global(.page-heading) > div,
+:global(.page-heading-actions),
+:global(.continue),
+:global(.project-table) > button,
+:global(.project-table) span {
+  min-width: 0;
+}
+:global(.topbar) > div {
+  overflow: hidden;
+}
+:global(.topbar) > div strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+:global(.project-table) small,
+:global(.page-heading) h1,
+:global(.continue) h2,
+:global(.path) {
+  overflow-wrap: anywhere;
+}
+:global(.project-table) small {
+  max-width: 100%;
+}
+:global(.metrics),
+:global(.two-columns),
+:global(.template-detail),
+:global(.tools-grid),
+:global(.compare),
+:global(.kanban),
+:global(.git-remote-actions),
+:global(.three-way),
+:global(.resource-readings) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+}
+:global(.metrics) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+:global(.two-columns),
+:global(.template-detail),
+:global(.compare),
+:global(.config-plan) :global(.compare) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+:global(.kanban) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+:global(.git-workbench),
+:global(.file-workbench) {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr);
+}
+:global(.routine-layout) {
+  grid-template-columns: minmax(0, 270px) minmax(0, 1fr);
+}
+:global(.integration-files) {
+  grid-template-columns: minmax(0, 29%) minmax(0, 1fr);
+}
+:global(.app-update-menu) > div {
+  width: min(310px, calc(100vw - 24px));
+}
+:global(.branch-profiles) label {
+  min-width: 0;
+  flex: 1 1 220px;
+}
+@container arkeshell (max-width: 980px) {
+  :global(.metrics) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 18px;
+  }
+  :global(.metrics) > div:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  :global(.strata) {
+    display: none;
+  }
+  :global(.git-remote-actions),
+  :global(.three-way) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container arkeshell (max-width: 719px) {
+  :global(.two-columns),
+  :global(.template-detail),
+  :global(.git-workbench),
+  :global(.file-workbench),
+  :global(.reuse-modes),
+  :global(.tools-grid),
+  :global(.compare),
+  :global(.config-plan) :global(.compare),
+  :global(.routine-layout),
+  :global(.integration-files),
+  :global(.git-remote-actions),
+  :global(.three-way),
+  :global(.resource-readings),
+  :global(.variable-row),
+  :global(.service-step) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :global(.two-columns) > section + section {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+  }
+  :global(.page-heading),
+  :global(.canvas[data-view="terminal"]) :global(.page-heading) {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  :global(.page-heading-actions) {
+    justify-content: flex-start;
+  }
+  :global(.canvas[data-view="terminal"]) :global(.page-heading) h1 {
+    white-space: normal;
+  }
+  :global(.continue) {
+    flex-direction: column;
+  }
+  :global(.kanban) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :global(.integration-files) {
+    height: auto;
+  }
+  :global(.integration-files) > aside,
+  :global(.file-browser) {
+    max-height: 220px;
+  }
+  :global(.actions),
+  :global(.inline-form),
+  :global(.domain-row) {
+    flex-wrap: wrap;
+  }
+  :global(.domain-row) select {
+    max-width: 100%;
+    width: 100%;
+  }
+}
+@container arkeshell (max-width: 460px) {
+  :global(.metrics) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :global(.metrics) > div {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :global(.sidebar) {
+    transition: none;
+  }
+}

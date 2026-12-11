@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "commands": {
+    "start": {
+      "type": "npm-script",
+      "name": "dev"
+    },
+    "test": {
+      "type": "npm-script",
+      "name": "test"
+    },
+    "build": {
+      "type": "npm-script",
+      "name": "build"
+    }
+  },
+  "scope": {
+    "paths": [],
+    "enforcement": "advisory"
+  },
+  "documents": [],
+  "knowledgePins": [],
+  "taskSource": "jira",
+  "automation": {
+    "autoStart": false,
+    "continueOnQuota": false
+  },
+  "doneCriteria": "Complete the requested work, run the appropriate tests and explain the result."
+}

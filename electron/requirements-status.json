@@ -1,0 +1,158 @@
+[
+  {
+    "section": 1,
+    "name": "Way of working and delivery",
+    "status": "partial",
+    "detail": "Windows 0.3 source/test/package delivery is tracked; full multi-platform product acceptance is open."
+  },
+  {
+    "section": 2,
+    "name": "Terminal-centered local environment",
+    "status": "done",
+    "detail": "Local projects, a real PTY, tasks and model-free tools work; the terminal is not imitated with a chat."
+  },
+  {
+    "section": 3,
+    "name": "Fixed principles",
+    "status": "partial",
+    "detail": "Local data and off-by-default automation are in place; verification on two platforms is open."
+  },
+  {
+    "section": 4,
+    "name": "Profiles and organization",
+    "status": "done",
+    "detail": "Developer profiles, personal backup/restore, project management, stable IDs and project mappings were verified. Profiles are not OS accounts."
+  },
+  {
+    "section": 5,
+    "name": "Dashboard and approval center",
+    "status": "partial",
+    "detail": "Project/work/status filters, a real agent approval box and concrete operation linking exist. Project stage/blockers/next step and test records are shown; not every remote account scenario was verified."
+  },
+  {
+    "section": 6,
+    "name": "Desktop and real terminal",
+    "status": "partial",
+    "detail": "Real Windows PTY keyboard Unicode, single-send multi-line OS clipboard, Ctrl+K/Ctrl+C, resize and re-entry after reload tests passed. Native provider start was verified. macOS and the real native IME/visual interaction matrix await external verification."
+  },
+  {
+    "section": 7,
+    "name": "Provider adapters",
+    "status": "partial",
+    "detail": "Four interactive CLIs, the Codex app-server and separate local Ollama model endpoint types exist. Approval/usage/quota rely on native events; real end-to-end model verification is open."
+  },
+  {
+    "section": 8,
+    "name": "Shared model-free service layer",
+    "status": "done",
+    "detail": "UI/CLI/MCP use shared services. Project tokens and explicit permission groups apply; arbitrary commands, remote writes and model starts are not open to the bridge."
+  },
+  {
+    "section": 9,
+    "name": "Knowledge and context",
+    "status": "done",
+    "detail": "The scope filter is applied before index access; worker-based bounded hash index, context checker and private data/symlink tests passed. Semantic search is optional."
+  },
+  {
+    "section": 10,
+    "name": "Memory and project documents",
+    "status": "partial",
+    "detail": "Project definition, protected provider blocks, source-hashed decisions and a comprehensive model-free handoff exist. The real model's memory loading behavior awaits external verification."
+  },
+  {
+    "section": 11,
+    "name": "Templates and recipes",
+    "status": "done",
+    "detail": "General versioned file packages and controlled JSON/text migration adapters; preconditions, immutable manifests, idempotency, journal/rollback and a separate package.json dependency plan were tested. There is no arbitrary AST/plugin/script executor."
+  },
+  {
+    "section": 12,
+    "name": "New/existing project flow",
+    "status": "done",
+    "detail": "Registering an existing project without changing code, scanning/private index, starter packages, area choice and explicit local Git init were verified. No remote is created automatically."
+  },
+  {
+    "section": 13,
+    "name": "Kanban and Jira",
+    "status": "partial",
+    "detail": "Local/Jira/mixed sources, a plan to link/create a local task, board/filter/status mapping and a queue that does not resend after an uncertain POST exist. Verification with a real Jira account is open."
+  },
+  {
+    "section": 14,
+    "name": "Git and work surfaces",
+    "status": "partial",
+    "detail": "Git/worktree/editor, npm services/logs, managed loopback API, a separate live preview and PNG feedback were verified. No general remote API or port-PID discovery."
+  },
+  {
+    "section": 15,
+    "name": "Sharing",
+    "status": "done",
+    "detail": "Git fetch only brings suggestions; separate acceptance, three-way knowledge merge, personal overrides and immutable file package sharing/pin protection were tested."
+  },
+  {
+    "section": 16,
+    "name": "ArkeLab developing itself",
+    "status": "partial",
+    "detail": "Automatic source project, separate worktree/build/data, real preview and rollback tests passed. Personal selection and a hash-checked launcher exist."
+  },
+  {
+    "section": 17,
+    "name": "Local data and secrets",
+    "status": "done",
+    "detail": "Pre-schema-3 backup, refusing to open new data with an old binary, personal backup/restore into a separate profile, OS-encrypted secrets and off-by-default retention tests passed."
+  },
+  {
+    "section": 18,
+    "name": "Usage and cost",
+    "status": "partial",
+    "detail": "Codex cumulative/Ollama usage reports are measured and not double counted. Scope/time/model/task/session filters exist. Daily distribution, the real bill and the exact cost per skill are unknown."
+  },
+  {
+    "section": 19,
+    "name": "Auto-continue and AI handoff",
+    "status": "partial",
+    "detail": "An off-by-default, limited and monitored continue-after-quota and a model-free handoff policy exist. File changes, human approval, cancellation or unknown measurement stop auto-continue. A real quota reset scenario is open."
+  },
+  {
+    "section": 20,
+    "name": "Workflow and resource management",
+    "status": "done",
+    "detail": "Persistent recipe/agent/condition/wait/review workflows, source approval, cancel/interrupt protection and agent/build/service/model limits were tested. GPU/model racing is optional."
+  },
+  {
+    "section": 21,
+    "name": "Reliability and extension",
+    "status": "partial",
+    "detail": "Scope/hash checks and limited IPC exist; there is no general extension sandbox or full resilience test."
+  },
+  {
+    "section": 22,
+    "name": "Architecture and platform verification",
+    "status": "partial",
+    "detail": "ADRs and Windows tests exist; no macOS device/CI verification."
+  },
+  {
+    "section": 23,
+    "name": "Phased implementation",
+    "status": "partial",
+    "detail": "Parts of the phases were developed; no completion decision was made for all phases."
+  },
+  {
+    "section": 24,
+    "name": "Acceptance criteria",
+    "status": "partial",
+    "detail": "73 risk tests, a catalog check and Electron UI/terminal/migration scenarios passed. Real account/model and macOS external verification are open."
+  },
+  {
+    "section": 25,
+    "name": "Delivery and packaging",
+    "status": "partial",
+    "detail": "Source, commands, architecture, an acceptance matrix and a current backlog exist. A Windows development package is delivered; macOS and signed distribution were not verified."
+  },
+  {
+    "section": 26,
+    "name": "Research references",
+    "status": "done",
+    "detail": "Official provider/Jira/GitHub/Ollama/Electron contracts were used. Inspiration references were not taken as required dependencies or instructions to copy code."
+  }
+]

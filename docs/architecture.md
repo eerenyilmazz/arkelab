@@ -1,0 +1,73 @@
+# Architecture and decision records
+
+A single local desktop product; logical services are not split into microservices.
+
+## ADR-001 — Electron, React, node-pty and xterm
+
+Electron was chosen for the existing Node environment and Windows ConPTY/native CLI compatibility. Tauri offers a smaller distribution, but the extra verification cost of a Rust PTY bridge was not preferred. The cost is Electron's distribution/memory size. React wraps the real xterm terminal.
+
+The renderer uses sandbox, contextIsolation and nodeIntegration=false; the narrow IPC is only open to the main frame. Shell/agent child processes run with the OS user's permissions; the renderer sandbox is not a command sandbox.
+
+## ADR-002 — Shared local services
+
+UI → allowlisted IPC → Services. CLI/MCP use the same project boundaries and explicit permission groups; arbitrary commands, remote writes and model starts are not open to the bridge. Git works with argument arrays.
+
+Boundaries: Desktop UI; Services/project-tools; supervisor; agents/codex-rpc; model-endpoints; workflow-engine; file-packages/file-transactions; integrations/jira-outbox; profiles/storage; usage ledger.
+
+Codex uses native thread/turn/item and approvals bound to the full operation/hash; there is no session-wide grant. Unknown capabilities are refused. CLI approvals stay in the terminal. Ollama is a plain text request only; it has no file/command tools.
+
+## ADR-003 — Personal JSON, schema 3
+
+A single app lock per data root, temp+rename saves in the main process, UUID relations. The profile record is separate from code. A pre-v3 backup is kept before the first schema 3 write; an old binary refuses the new schema. A separate build uses separate data. Multi-process writes to the same data are not supported.
+
+Index/log are separate files. Scanning is limited to 3,000 files/10,000 entries/8MB of text and reports truncation. Hash/index run in a worker thread; if the source root changes the result is discarded. SQLite/FTS is not used yet; the need for scale is evaluated by measurement.
+
+## ADR-004 — Process lifecycle
+
+An independent local PTY supervisor connects with an access key. Live reconnect, scrollback and native session resume are separate. There is ordering/back-pressure, a 200,000-character replay and a 3,000-line xterm limit. The default close stops its own process tree; keep-alive is an explicit choice. An OS restart does not continue live processes.
+
+The limits of CLI/agent, recipe, service and model are separate. CPU/RAM observation is not an OS quota. Known concurrent agent writers on the same/nested source roots are blocked; separate worktrees are supported. There is no OS lock against unknown external writers.
+
+## Data and access
+
+Workspace → Project; the physical path is independent of the organization. Task, Session, Run, Workflow, Approval, Package/version/pin, UsageEvent and IntegrationConnection are related by stable IDs. Agent finished, test, human review and merge are separate.
+
+| Data | Location |
+|---|---|
+| Code, project definition, decisions/handoff | Project folder, by explicit action |
+| Profile mappings, usage/quota/log/index/journal | Personal app data |
+| Shareable definitions | Selected Git catalog |
+| Credentials | OS-encrypted file via safeStorage |
+
+File access goes through canonical root, traversal/symlink/private-root/known-secret checks. The permission filter is applied before search. Secret redaction is not full secret discovery. Backups contain no credentials/raw logs; a restore starts with a new profile and automation turned off. The catalog allowlist excludes personal data types.
+
+## Versioned contracts
+
+- File package: arkelab-file-package schema 1; id/semver, starter/feature, a bounded parameter schema/text files/pinned dependencies. Hooks/commands/MCP are not run. The Node HTTP starter has a real model-free contract test.
+- Plan: private record, TTL, source hashes, explicit acceptance. Multi-file writes are not atomic; there is a pre-write journal and before/after hash-checked recovery/rollback.
+- Git catalog: fetch only downloads suggestions and runs no hooks; separate acceptance, shared base/personal/incoming merge and pin protection.
+- Workflow: recipe/agent/condition/wait/review. Automatic progress never passes a human decision; an uncertain dispatch is not repeated after a restart.
+- Quota: off by default, bounded retry/polling and a final source check; cancellation applies after every await.
+- Jira: plan → persistent outbox → explicit POST. A lost reply is uncertain; read-only reconciliation with a marker, no blind POST retry.
+- MCP: a stdio JSON-RPC subset, protocol 2025-06-18; unknown methods error.
+- Preview: a separate ephemeral partition, managed loopback origin; no Node/app preload, external network/permissions/downloads/popups are refused. Port-PID ownership is not discovered.
+
+## Self-development
+
+The source is found automatically; experiments use a separate worktree/package/data. An EXE/ASAR hash record and a test/review statement are required before selection. The personal launcher reads the selection on every start; rollback goes back to the old build's separate data. The EXE/ASAR check is not supply-chain evidence for every DLL.
+
+## ADR-005 — Mobile control, profile-bound pairing
+
+The mobile client never connects directly to a terminal or the supervisor socket. Each ArkeLab profile keeps its device list in its own local state, and a device is only registered with a short-lived QR secret produced by an explicit desktop pairing. The device access key is given to the client only once when pairing completes; only its hash is kept in the profile state. Devices get a separate subset of the `read`, `start`, `interact`, `stop` and `respond` permissions; profile switching, file access and Git publishing are not in the mobile protocol. The `start` and `interact` permissions cover opening a new terminal (shell) or agent and writing to open terminals, as on the desktop; agent CLIs running inside a shell are recognized by the process scan used in terminal restore.
+
+This layer opens no network listener. A LAN or VPN transport is added separately by explicit user choice and must pass every request through this profile-bound authorization. So there is no hidden local HTTP server reachable while the app is closed. The computer running the agent must be on; running agents on a remote, powered-off machine needs a separate always-on host.
+
+Mobile transport goes through a transport-independent gateway that only calls the `status.read`, `agent.start`, `session.write`, `agent.stop` and `approval.respond` contract. Shell, Codex, Claude, Gemini and OpenCode local sessions are managed through the same status/start/input/stop contract; Codex app-server approvals can also be answered with a structured `approval.respond`. The status reply contains no terminal buffers, file paths, environment variables or task texts. The transport layer gets no direct access to `Services`, the PTY or the supervisor.
+
+The first transport option is an explicitly chosen local HTTP adapter that requires the Tailscale client on the computer and takes only its own Tailscale IPv4/IPv6 address from its `status --json` output. The UI does not accept a manual IP; if Tailscale is not installed and connected, no listener opens. On macOS the client on PATH is checked; on Windows PATH plus the standard `Program Files\\Tailscale\\tailscale.exe` locations. Installation/UAC and Tailscale account sign-in are the explicit approval of the OS owner. Traffic stays inside the Tailscale/WireGuard tunnel; ArkeLab does not listen on a random LAN address and the transport stops when the app closes or the profile changes. The client token is still verified against the profile-device permission on every request.
+
+## Migration contract addendum
+
+The JSON/text schema 1 adapter only produces a reviewed file plan. JSON uses add/assert/set/remove/rename with the expected old value; text uses exact match/count and a 256KB output limit per step. The migration version/hash and the result hashes are recorded in arkelab.migrations.json. Reapplying never overwrites a personal change; rollback goes through the shared journal/rollback ledger. The dependency version plan uses a separate kind; it does no install/lock/lifecycle operation. CLI/MCP plans need an explicit packages permission and a separate token-bound apply.
+
+Visible JSX text is kept in a central catalog (`src/locales/en.json`); source enum/IPC fields stay outside the catalog. AST extraction/check is a development tool; the Babel parser is not a production runtime dependency.
