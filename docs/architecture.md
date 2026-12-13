@@ -66,6 +66,29 @@ Mobile transport goes through a transport-independent gateway that only calls th
 
 The first transport option is an explicitly chosen local HTTP adapter that requires the Tailscale client on the computer and takes only its own Tailscale IPv4/IPv6 address from its `status --json` output. The UI does not accept a manual IP; if Tailscale is not installed and connected, no listener opens. On macOS the client on PATH is checked; on Windows PATH plus the standard `Program Files\\Tailscale\\tailscale.exe` locations. Installation/UAC and Tailscale account sign-in are the explicit approval of the OS owner. Traffic stays inside the Tailscale/WireGuard tunnel; ArkeLab does not listen on a random LAN address and the transport stops when the app closes or the profile changes. The client token is still verified against the profile-device permission on every request.
 
+## ADR-006 — Governing agents' own tool calls with AGT hooks
+
+Status: accepted · Date: 2026-12-13 · Off by default (Preferences → Agent tool policy)
+
+**Context.** ArkeLab governs what reaches its own bridge (`file.write`, `git.*`, `task.*`), but agents run their own shell, file and web tools with the OS user's permissions (ADR-001). Without a check on those calls, routine work cannot safely be left to run without approvals. Microsoft's Agent Governance Toolkit (AGT, MIT) ships a Claude Code `PreToolUse` hook that returns allow, ask or deny from a JSON policy and writes a hash-chained audit log.
+
+**Decision.** Claude terminals that ArkeLab starts can run the AGT hook, behind a setting that is off by default:
+- The hook entry is written to the project's personal `.claude/settings.local.json` through the ai-tools plan/apply flow (fingerprint check, backup) when a Claude terminal opens, and removed through the same flow when the setting is turned off. The entry holds this machine's install path, so it never goes into the shared `.claude/settings.json`: in a Git project the local file is refused if tracked and otherwise kept out of commits through the repository's own `.git/info/exclude`. An entry an earlier build left in `.claude/settings.json` is removed. Nothing is installed as a global plugin.
+- ArkeLab passes `AGT_CLAUDE_POLICY_PATH` (its own policy, `electron/agent-policy.json`) and `AGT_CLAUDE_AUDIT_PATH` (ArkeLab data folder, `agent-policy/<project>.audit.json`) in the terminal environment. AGT's global `~/.claude/agt` defaults are never used: ArkeLab's wrapper (`electron/agent-policy-hook.mjs`) does nothing when those variables are missing, for example in a Claude session started outside ArkeLab.
+- ArkeLab's policy adds PowerShell and cmd rules for Windows.
+- ArkeLab's fingerprint-bound plan/apply and human approvals stay; AGT does not replace them.
+- The AI tools page shows allow / ask / deny counts per project from the audit log, the basis for a later "work finished without approvals" metric. The log holds time, tool, decision and chain hash, not the command itself.
+
+**Source and pinning.** The hook is vendored, not a git dependency: it lives in a subfolder of the AGT monorepo, which npm cannot install from git. `vendor/agt-claude-code` holds the hook and its `lib` files unmodified from commit `b9a7b08e` (2026-11-11) with `LICENSE`, `NOTICE` and `SOURCE.md`. The npm release `5.0.0` of the plugin is not used; the pinned commit includes later upstream fixes (#4202). The only package dependency is `@microsoft/agent-governance-sdk` pinned to `5.0.0` with upstream's `js-yaml` override; the packaged app ships the hook, policy, vendored code and these modules as unpacked resources, because the hook runs in its own Node process.
+
+**Options.** Do nothing: agents keep unrestricted OS-level tools. Write our own hooks: same result, more code to maintain. AGT SDK in-process: not needed, the hook boundary is enough. Git dependency: not installable from a monorepo subfolder.
+
+**Consequences.** About 0.15 s per governed tool call (one Node process each). Sessions already running keep the environment and hooks they started with.
+
+**Risk.** Medium: a pinned third-party hook decides on tool calls, so every upgrade reruns `tests/agent-policy-cases.test.mjs` before adoption. Rollback: turn the setting off; the hook entry is removed and nothing else changes.
+
+**Next steps.** Codex, Gemini CLI and OpenCode are not covered yet: test AGT's Codex and OpenCode packages, decide whether to contribute a Gemini CLI package.
+
 ## Migration contract addendum
 
 The JSON/text schema 1 adapter only produces a reviewed file plan. JSON uses add/assert/set/remove/rename with the expected old value; text uses exact match/count and a 256KB output limit per step. The migration version/hash and the result hashes are recorded in arkelab.migrations.json. Reapplying never overwrites a personal change; rollback goes through the shared journal/rollback ledger. The dependency version plan uses a separate kind; it does no install/lock/lifecycle operation. CLI/MCP plans need an explicit packages permission and a separate token-bound apply.
