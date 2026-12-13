@@ -225,6 +225,16 @@ export function ProfilesPage({ state, update, onSwitch, call }) {
       <code className="command-example">{msg("m_7705d459122037b6")}</code>
       <code className="command-example">{msg("m_09ccb89b08e3e242")}</code>
       <p>{msg("m_0da1b4586115d36a")}</p>
+      <h3>{msg("m_9427720881833707")}</h3>
+      <label className="check-row">
+        <input
+          type="checkbox"
+          checked={state.preferences?.agentToolPolicy === true}
+          onChange={(e) =>
+            update("preferences", { agentToolPolicy: e.target.checked })
+          }
+        />{msg("m_92b4349b5a07d1b1")}</label>
+      <p>{msg("m_0e6a2999a289fd79")}</p>
       <label className="check-row">
         <input
           type="checkbox"

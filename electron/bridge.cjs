@@ -124,10 +124,12 @@ class Bridge {
       }
     if (changed) this.writeState();
   }
-  grant(services, projectId) {
+  grant(services, projectId, provider) {
     const project = services.project(projectId);
+    // Policy paths are a restriction, not a capability: they go to the terminal even without bridge tools.
+    const policy = require("./agent-policy.cjs").env(services, projectId, provider);
     if (!services.data.preferences.agentTools || !this.authorize(services))
-      return {};
+      return policy;
     const token = randomBytes(32).toString("hex");
     this.tokens.set(token, {
       services,
@@ -137,6 +139,7 @@ class Bridge {
       createdAt: Date.now(),
     });
     return {
+      ...policy,
       ARKELAB_ENDPOINT: this.endpoint,
       ARKELAB_TOKEN: token,
       ARKELAB_PROJECT_ID: projectId,
