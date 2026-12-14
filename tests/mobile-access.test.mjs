@@ -321,9 +321,13 @@ test("the phone's screen control accepts only known events and maps them onto th
   desktop.end();
   assert.deepEqual(calls.at(-1), ["toggle", "up", "left"], "a held mouse button is released when the session ends");
   assert.deepEqual(active, ["iPhone", null]);
-  const locked = new MobileDesktop({ capture: async () => screenshot, input: () => input, permissions: () => ({ screen: "denied", input: false }) });
+  // Screen Recording is a macOS permission: pin the platform so the result does not depend on the host OS.
+  const locked = new MobileDesktop({ capture: async () => screenshot, input: () => input, permissions: () => ({ screen: "denied", input: false }), platform: "darwin" });
   await assert.rejects(locked.frame(phone), /Screen Recording/);
   await assert.rejects(locked.send(phone, { type: "text", text: "a" }), /Accessibility/);
+  const lockedWin = new MobileDesktop({ capture: async () => screenshot, input: () => input, permissions: () => ({ screen: "denied", input: false }), platform: "win32" });
+  assert.ok((await lockedWin.frame(phone)).image, "only macOS gates capture on Screen Recording");
+  await assert.rejects(lockedWin.send(phone, { type: "text", text: "a" }), /Accessibility/);
 });
 
 test("screen access is a separate per-phone permission; without it the phone is told why instead of being unpaired", async () => {
