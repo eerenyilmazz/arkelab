@@ -9,6 +9,8 @@ const providers = {
     skills: ".claude/skills",
     mcp: ".mcp.json",
     hooks: ".claude/settings.json",
+    // Personal, machine-specific hooks (not shared with the team) go to Claude's local settings file.
+    localHooks: ".claude/settings.local.json",
   },
   codex: {
     skills: ".agents/skills",
@@ -29,7 +31,7 @@ const events = {
 function target(s, id, relative) {
   s.fileTarget(id, "arkelab-validation.md", true);
   if (
-    !/^(?:\.mcp\.json|\.claude\/settings\.json|\.gemini\/settings\.json|\.codex\/(?:config\.toml|hooks\.json)|\.(?:agents|claude|gemini)\/skills\/[a-z][a-z0-9-]{1,59}\/(?!.*(?:^|\/)\.\.(?:\/|$))[^\0\r\n]+)$/.test(
+    !/^(?:\.mcp\.json|\.claude\/settings(?:\.local)?\.json|\.gemini\/settings\.json|\.codex\/(?:config\.toml|hooks\.json)|\.(?:agents|claude|gemini)\/skills\/[a-z][a-z0-9-]{1,59}\/(?!.*(?:^|\/)\.\.(?:\/|$))[^\0\r\n]+)$/.test(
       relative,
     ) ||
     relative.split("/").some((x) => x === ".." || x === "")
@@ -64,6 +66,12 @@ function checkObject(value) {
     throw Error("The existing setting must be an object");
   return value;
 }
+// Hook file for a provider; scope "local" picks the personal file where the provider has one.
+function hookFile(p, scope) {
+  if (scope === undefined || scope === "project") return p.hooks;
+  if (scope === "local" && p.localHooks) return p.localHooks;
+  throw Error("This provider has no local hook settings");
+}
 function plan(s, id, effects, label) {
   const result = {
     id: randomUUID(),
@@ -80,7 +88,7 @@ function plan(s, id, effects, label) {
   return result;
 }
 module.exports = {
-  aiToolsList(projectId, provider) {
+  aiToolsList(projectId, provider, scope) {
     const p = Object.hasOwn(providers, provider) ? providers[provider] : null;
     if (!p) throw Error("Invalid provider");
     const root = target(this, projectId, p.skills + "/example/SKILL.md"),
@@ -94,7 +102,8 @@ module.exports = {
           if (content !== null) skills.push({ name: e.name, path: file });
         }
     const mcp = checkObject(parse(read(this, projectId, p.mcp), p.mcp)),
-      hooks = checkObject(parse(read(this, projectId, p.hooks), p.hooks));
+      hooksPath = hookFile(p, scope),
+      hooks = checkObject(parse(read(this, projectId, hooksPath), hooksPath));
     const servers = Object.entries(
       mcp[provider === "codex" ? "mcp_servers" : "mcpServers"] || {},
     ).map(([name, value]) => ({
@@ -112,7 +121,7 @@ module.exports = {
             index,
             matcher: group.matcher || "",
             commands: (group.hooks || []).map((h) => h.command || h.type),
-            path: p.hooks,
+            path: hooksPath,
           }),
         );
     return {
@@ -227,7 +236,7 @@ module.exports = {
     if (values.kind === "hook") {
       if (!events[values.provider].includes(values.event))
         throw Error("This provider does not support the hook event");
-      const file = p.hooks,
+      const file = hookFile(p, values.scope),
         data = checkObject(parse(read(this, projectId, file), file));
       data.hooks ||= {};
       checkObject(data.hooks);
