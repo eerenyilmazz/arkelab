@@ -22,6 +22,7 @@
   },
   "dependencies": {
     "@iarna/toml": "2.2.5",
+    "@microsoft/agent-governance-sdk": "5.0.0",
     "@nut-tree-fork/libnut-darwin": "2.7.5",
     "@nut-tree-fork/libnut-win32": "2.7.5",
     "@xterm/headless": "^6.0.0",
@@ -78,6 +79,50 @@
         "to": "arke-tools/task-gate-hook.cjs"
       },
       {
+        "from": "electron/agent-policy-hook.mjs",
+        "to": "arke-tools/agent-policy-hook.mjs"
+      },
+      {
+        "from": "electron/agent-policy.json",
+        "to": "arke-tools/agent-policy.json"
+      },
+      {
+        "from": "vendor/agt-claude-code",
+        "to": "vendor/agt-claude-code"
+      },
+      {
+        "from": "node_modules/@microsoft/agent-governance-sdk",
+        "to": "node_modules/@microsoft/agent-governance-sdk"
+      },
+      {
+        "from": "node_modules/@noble/ciphers",
+        "to": "node_modules/@noble/ciphers"
+      },
+      {
+        "from": "node_modules/@noble/curves",
+        "to": "node_modules/@noble/curves"
+      },
+      {
+        "from": "node_modules/@microsoft/agent-governance-sdk/node_modules/@noble/hashes",
+        "to": "node_modules/@microsoft/agent-governance-sdk/node_modules/@noble/hashes"
+      },
+      {
+        "from": "node_modules/@noble/curves/node_modules/@noble/hashes",
+        "to": "node_modules/@noble/curves/node_modules/@noble/hashes"
+      },
+      {
+        "from": "node_modules/@noble/ed25519",
+        "to": "node_modules/@noble/ed25519"
+      },
+      {
+        "from": "node_modules/js-yaml",
+        "to": "node_modules/js-yaml"
+      },
+      {
+        "from": "node_modules/argparse",
+        "to": "node_modules/argparse"
+      },
+      {
         "from": "electron/build-retention.cjs",
         "to": "build-retention.cjs"
       },
@@ -106,5 +151,10 @@
       "tr",
       "en"
     ]
+  },
+  "overrides": {
+    "@microsoft/agent-governance-sdk": {
+      "js-yaml": "4.3.2"
+    }
   }
 }
