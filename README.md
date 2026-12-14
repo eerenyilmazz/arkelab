@@ -6,6 +6,7 @@
 
 **A desktop workspace for local projects and real AI agent terminals.**
 
+[![CI](https://github.com/eerenyilmazz/arkelab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/eerenyilmazz/arkelab/actions/workflows/ci.yml)
 ![Version](https://img.shields.io/badge/version-0.20.39-d6a584)
 ![Electron](https://img.shields.io/badge/Electron-41-47848f)
 ![React](https://img.shields.io/badge/React-19-61dafb)
@@ -13,7 +14,7 @@
 ![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS-191918)
 ![Agents](https://img.shields.io/badge/agents-Claude%20Code%20%7C%20Codex%20%7C%20Gemini%20%7C%20OpenCode-191918)
 
-[Overview](#overview) · [Features](#features) · [Getting started](#getting-started) · [Architecture](#architecture) · [Security](#security-and-privacy) · [Development](#development)
+[Overview](#overview) · [Features](#features) · [Getting started](#getting-started) · [Architecture](#architecture) · [Security](#security-and-privacy) · [Development](#development) · [License](#license)
 
 </div>
 
@@ -262,3 +263,7 @@ docs/              Architecture and mobile access documentation
 - [Mobile app](apps/mobile/README.md)
 - [Design system](DESIGN.md)
 - [Plugins](plugins/README.md)
+
+## License
+
+Copyright (c) 2026 Eren Yılmaz. All rights reserved. The source code is publicly visible for evaluation and reference only; see [LICENSE](LICENSE). Third-party components keep their own licences.
