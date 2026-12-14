@@ -5,6 +5,8 @@ function prepareAgentProject(services,projectId,provider){
   for(const role of ['test','build'])if(!commands[role]&&Object.hasOwn(scripts,role))commands[role]=role;
   const plan=services.definitionPlan(projectId,{commands,paths:existing.scope?.paths||[],documents:existing.documents||[],doneCriteria:existing.doneCriteria||'Complete the requested work, run the appropriate tests and explain the result.',taskSource:existing.taskSource||'local'},'all');
   if(plan.files.some(file=>file.before!==file.after))services.filesApply(plan.id,plan.hash);
+  // Agent tool policy (ADR-006) is Claude-only: add or remove the project's PreToolUse hook to match the setting.
+  if(provider==='claude')require('./agent-policy.cjs').sync(services,projectId,services.data.preferences.agentToolPolicy===true);
   if(!services.data.preferences.agentTools)return;
   // A terminal needs MCP setup only for its own provider. An explicit project setup can configure all three.
   for(const selected of ['codex','claude','gemini']){

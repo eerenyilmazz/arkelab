@@ -74,3 +74,5 @@
 .active-tools-group h5 { margin: 10px 0 4px; }
 .active-tools-group ul { margin: 0; padding-left: 18px; }
 .active-tools-group li p { margin: 2px 0 6px; font-size: 12px; opacity: .85; }
+.agent-policy-counts { display: flex; gap: 16px; list-style: none; padding: 0; margin: 4px 0 12px; }
+.agent-policy-counts strong { margin-right: 4px; }

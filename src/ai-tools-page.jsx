@@ -1,6 +1,7 @@
 import { msg } from "./i18n.mjs";
 import React, { useEffect, useState, useRef } from "react";
 import { ToolScopes } from "./tool-scopes.jsx";
+import { AgentPolicyStats } from "./agent-policy-stats.jsx";
 import { CompanyResourceMap } from './company-resource-map.jsx';
 import './company-resource-map.css';
 
@@ -231,6 +232,7 @@ export function AiToolsPage({ project, projectName, globalNotes, call, onOpenCom
             <section>
               <label className="provider-selector">{msg("m_4418a04245ae836c")}<select disabled={busy} value={provider} onChange={(e) => setProvider(e.target.value)}>{AGENTS.map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select>
               </label>
+              {provider === "claude" && <AgentPolicyStats project={project} call={call} />}
               <h3>{msg("m_828599343e4c4d14")}</h3>
               <button disabled={busy} onClick={async () => { const ticket = ++generation.current; const result = await call("ai-tools:import", { projectId: project, provider }); if (result && ticket === generation.current) setPlans([{ agent: provider, plan: result }]); }}>{msg("m_4bc8a0a33766dc17")}</button>
               {!data?.skills.length && <p className="quiet-empty">{msg("m_c73aead61d7a76fc")}</p>}

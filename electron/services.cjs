@@ -514,6 +514,11 @@ class Services {
     )
       throw Error("Invalid agent tool preference");
     if (
+      values.agentToolPolicy !== undefined &&
+      typeof values.agentToolPolicy !== "boolean"
+    )
+      throw Error("Invalid agent tool policy preference");
+    if (
       values.terminalSplit !== undefined &&
       typeof values.terminalSplit !== "boolean"
     )
@@ -532,6 +537,7 @@ class Services {
       "keepTerminalsOnClose",
       "agentTools",
       "agentToolPermissions",
+      "agentToolPolicy",
       "sharedFilePackages",
       "terminalSplit",
       "sidebarCollapsed",
@@ -539,6 +545,9 @@ class Services {
     ])
       if (values[key] !== undefined) this.data.preferences[key] = values[key];
     if (terminal !== undefined) this.data.preferences.terminal = terminal;
+    // Turning the agent tool policy off removes ArkeLab's hook entry through the same plan/apply flow.
+    if (values.agentToolPolicy === false)
+      require("./agent-policy.cjs").removeEverywhere(this);
     return this.save();
   }
   async git(id, action, value) {

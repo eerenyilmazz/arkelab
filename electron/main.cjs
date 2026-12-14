@@ -189,7 +189,7 @@ async function startRestoredTerminal(owner, entry) {
   if (launch.provider !== "shell") require("./agent-bootstrap.cjs").prepareAgentProject(owner, p.id, launch.provider);
   const skillStatus = await terminalSkillStatus(owner, p.id, launch.provider);
   if (owner !== services || owner.project(p.id).path !== sourcePath) return null;
-  const toolEnv = bridge.grant(owner, p.id);
+  const toolEnv = bridge.grant(owner, p.id, launch.provider);
   const session = {
     id,
     sourcePath,
@@ -417,7 +417,7 @@ async function startTerminal(a) {
     const skillStatus = await terminalSkillStatus(owner, p.id, a.provider);
     if (owner !== services || owner.project(p.id).path !== sourcePath)
       throw Error("The profile or project location changed; the terminal was not started");
-    toolEnv = bridge.grant(services, p.id);
+    toolEnv = bridge.grant(services, p.id, a.provider);
     const session = {
       id,
       sourcePath,
@@ -1539,6 +1539,7 @@ app
           case 'ai-tools:plan':return services.aiToolsPlan(a.projectId,a);
           case 'ai-tools:apply':return services.aiToolsApply(a.id,a.hash);
           case 'ai-tools:rollback':return services.aiToolsRollback();
+          case 'agent-policy:stats':return require('./agent-policy.cjs').stats(services,a.projectId);
           case 'tool-scopes:view':return require('./tool-catalog.cjs').view(services,a.type,a.id);
           case 'tool-scopes:targets':return require('./tool-catalog.cjs').targets(services);
           case 'tool-scopes:add':{const catalog=require('./tool-catalog.cjs');if(a.manifest?.link)await catalog.addLinked(services,identity?.session?.username,a.manifest);else catalog.addCustom(services,identity?.session?.username,a.manifest,a.content);return catalog.view(services,a.type||'global',a.id||'arkelab');}
