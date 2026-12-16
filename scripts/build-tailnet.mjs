@@ -118,11 +118,24 @@ for (const target of targets) {
   console.log("tailnet: " + path.relative(root, out) + (go.env.GOTOOLCHAIN && go.env.GOTOOLCHAIN !== "local" ? " (" + go.env.GOTOOLCHAIN + ")" : ""));
 }
 
-// Exit 3 is govulncheck's "your code calls a known vulnerability". A scan that cannot run (offline) does
-// not block the build; it says so.
+// Exit 3 is govulncheck's "your code calls a known vulnerability". `go run` turns any non-zero exit of the
+// program into its own exit 1, so govulncheck is installed and run directly to see its real exit code.
+// A scan that cannot run (offline) does not block the build; it says so.
 const audit = (() => {
+  // govulncheck calls `go list`, so the Go used here goes first on PATH (`go run` used to do this).
+  const pathKey = Object.keys(process.env).find((key) => key.toUpperCase() === "PATH") || "PATH";
+  const goDir = path.isAbsolute(go.bin) ? path.dirname(go.bin) : null;
+  const cwd = path.join(root, "native", "tailnet");
+  const env = { ...process.env, ...go.env, ...(goDir && { [pathKey]: goDir + path.delimiter + (process.env[pathKey] || "") }) };
+  const gobin = path.join(tools, "govulncheck-v1.9.0");
+  const scanner = path.join(gobin, process.platform === "win32" ? "govulncheck.exe" : "govulncheck");
   try {
-    execFileSync(go.bin, ["run", "golang.org/x/vuln/cmd/govulncheck@v1.9.0", "./..."], { cwd: path.join(root, "native", "tailnet"), env: { ...process.env, ...go.env }, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+    if (!fs.existsSync(scanner)) execFileSync(go.bin, ["install", "golang.org/x/vuln/cmd/govulncheck@v1.9.0"], { cwd, env: { ...env, GOBIN: gobin, GOOS: "", GOARCH: "" }, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+  } catch (error) {
+    return { ok: true, skipped: (error.stderr || error.message).trim().split("\n").at(-1) };
+  }
+  try {
+    execFileSync(scanner, ["./..."], { cwd, env, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
     return { ok: true };
   } catch (error) {
     if (error.status !== 3) return { ok: true, skipped: (error.stderr || error.message).trim().split("\n").at(-1) };
