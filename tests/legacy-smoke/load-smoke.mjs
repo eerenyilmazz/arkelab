@@ -1,11 +1,12 @@
+import { openOverview } from "../smoke-helpers.mjs";
 import { _electron as electron } from "playwright";
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 import assert from "node:assert/strict";
-import { installStateWait } from "./wait-state.mjs";
+import { installStateWait } from "../wait-state.mjs";
 const require = createRequire(import.meta.url);
-const { Services } = require("../electron/services.cjs");
+const { Services } = require("../../electron/services.cjs");
 const root = path.resolve(".test-artifacts");
 const folder = fs.mkdtempSync(path.join(root, "load-"));
 const source = path.join(folder, "source");
@@ -36,7 +37,7 @@ const report = { files: 1500, firstIndexMs, unchangedIndexMs };
 try {
   const page = await app.firstWindow();
   installStateWait(page);
-  await page.getByRole("heading", { name: "Continue production from here." }).waitFor();
+  await openOverview(page);
   await app.evaluate(({ dialog }, source) => {
     dialog.showOpenDialog = async () => ({
       canceled: false,

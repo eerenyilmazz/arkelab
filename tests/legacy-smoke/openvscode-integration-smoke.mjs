@@ -1,12 +1,13 @@
+import { openOverview } from "../smoke-helpers.mjs";
 // Opt-in: manual server proof or ARKE_MANAGED_IDE=1 for real one-click download/start in owned fixtures.
 import { _electron as electron } from "playwright";
-import { installStateWait } from "./wait-state.mjs";
+import { installStateWait } from "../wait-state.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 const { killTree } = createRequire(import.meta.url)(
-  "../electron/process-utils.cjs",
+  "../../electron/process-utils.cjs",
 );
 if (!process.env.ARKE_REAL_IDE_PROOF && !process.env.ARKE_MANAGED_IDE)
   throw Error(
@@ -74,7 +75,7 @@ const wait = async (fn, label) => {
 try {
   const page = await app.firstWindow();
   installStateWait(page);
-  await page.getByRole("heading", { name: "Continue production from here." }).waitFor();
+  await openOverview(page);
   await app.evaluate(({ dialog }, folder) => {
     dialog.showOpenDialog = async () => ({
       canceled: false,

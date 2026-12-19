@@ -1,6 +1,7 @@
+import { launchOptions } from "../smoke-helpers.mjs";
 import {_electron as electron} from 'playwright';import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';
 const root=fs.mkdtempSync(path.resolve('.test-artifacts/nexus-')),source=path.join(root,'source');fs.mkdirSync(source);const env={...process.env,ARKELAB_DATA_DIR:path.join(root,'data')};delete env.ELECTRON_RUN_AS_NODE;
-const app=await electron.launch({executablePath:path.resolve('release/v0.14.0/win-unpacked/ArkeLab Dev.exe'),env});
+const app=await electron.launch(launchOptions(env));
 try{await app.evaluate(({dialog},source)=>{dialog.showOpenDialog=async()=>({canceled:false,filePaths:[source]});},source);const page=await app.firstWindow();await page.waitForSelector('.app');
 await page.evaluate(()=>window.arke.call('project:add'));const second=path.join(root,'second');fs.mkdirSync(second);await app.evaluate(({dialog},folder)=>{dialog.showOpenDialog=async()=>({canceled:false,filePaths:[folder]});},second);await page.evaluate(()=>window.arke.call('project:add'));await page.reload();await page.getByRole('button',{name:'Nexus',exact:true}).click();await page.waitForSelector('.nexus');assert.ok(await app.evaluate(({BrowserWindow})=>BrowserWindow.getAllWindows()[0].isFullScreen()));
 await page.getByLabel('Nexus layout').selectOption('portrait');await page.waitForSelector('.nexus-portrait');await page.getByRole('button',{name:'Terminal',exact:true}).click();await page.waitForSelector('.nexus-node-terminal .xterm');

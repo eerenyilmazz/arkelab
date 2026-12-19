@@ -1,5 +1,6 @@
+import { openOverview } from "../smoke-helpers.mjs";
 import { _electron as electron } from "playwright";
-import { installStateWait } from "./wait-state.mjs";
+import { installStateWait } from "../wait-state.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import http from "node:http";
@@ -43,7 +44,7 @@ try {
   installStateWait(page);
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  await page.getByRole("heading", { name: "Continue production from here." }).waitFor();
+  await openOverview(page);
   await app.evaluate(({ dialog, app }, folders) => {
     let cursor = 0;
     dialog.showOpenDialog = async () => ({

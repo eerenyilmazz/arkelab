@@ -1,7 +1,8 @@
+import { launchOptions } from "../smoke-helpers.mjs";
 import {_electron as electron} from 'playwright';
 import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';
-const root=fs.mkdtempSync(path.resolve('.test-artifacts/guidance-package-')),env={...process.env,ARKELAB_DATA_DIR:path.join(root,'app-data')};delete env.ELECTRON_RUN_AS_NODE;
-const app=await electron.launch({executablePath:path.resolve('release/v0.16.3/win-unpacked/ArkeLab Dev.exe'),env});
+fs.mkdirSync(path.resolve('.test-artifacts'),{recursive:true});const root=fs.mkdtempSync(path.resolve('.test-artifacts/guidance-package-')),env={...process.env,ARKELAB_DATA_DIR:path.join(root,'app-data')};delete env.ELECTRON_RUN_AS_NODE;
+const app=await electron.launch(launchOptions(env));
 try{
  const result=await app.evaluate((_,root)=>{
   const req=process.mainModule.require.bind(process.mainModule),fs=req('node:fs'),path=req('node:path'),{Services}=req('./services.cjs'),{prepareAgentProject}=req('./agent-bootstrap.cjs'),{resources}=req('./agent-guidance.cjs');

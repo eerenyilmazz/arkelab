@@ -1,7 +1,8 @@
+import { launchOptions } from "../smoke-helpers.mjs";
 import {_electron as electron} from 'playwright';import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';
 const root=fs.mkdtempSync(path.resolve('.test-artifacts/setup-ui-')),data=path.join(root,'data'),source=path.join(root,'source');fs.mkdirSync(source);
 const env={...process.env,ARKELAB_DATA_DIR:data};delete env.ELECTRON_RUN_AS_NODE;
-const app=await electron.launch({executablePath:path.resolve('release/v0.13.0/win-unpacked/ArkeLab Dev.exe'),env});
+const app=await electron.launch(launchOptions(env));
 try{
  await app.evaluate(({app,dialog},folder)=>{
   const nodeRequire=process.mainModule.require.bind(process.mainModule);

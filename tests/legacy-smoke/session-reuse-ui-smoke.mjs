@@ -1,10 +1,11 @@
+import { launchOptions } from "../smoke-helpers.mjs";
 import {_electron as electron} from 'playwright';
-import {installStateWait} from './wait-state.mjs';
+import {installStateWait} from '../wait-state.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
-const require=createRequire(import.meta.url),{Services}=require('../electron/services.cjs');
+const require=createRequire(import.meta.url),{Services}=require('../../electron/services.cjs');
 const root=fs.mkdtempSync(path.resolve('.test-artifacts/session-reuse-ui-'));
 const source=path.join(root,'project'),bin=path.join(root,'bin'),data=path.join(root,'data'),log=path.join(root,'input.json');
 fs.mkdirSync(source);fs.mkdirSync(bin);
@@ -14,7 +15,7 @@ const fake=path.join(bin,'fake.cjs');
 fs.writeFileSync(fake,`const fs=require('fs');if(process.argv.includes('--version')){console.log('fixture-codex');process.exit(0);}process.stdin.setRawMode(true);process.stdout.write('\\x1b[?2004hREUSE_READY\\r\\n');let input='';process.stdin.on('data',chunk=>{input+=chunk.toString();fs.writeFileSync(${JSON.stringify(log)},JSON.stringify(input));if(input.includes('\\x03'))process.exit(0);});`);
 fs.writeFileSync(path.join(bin,'codex.cmd'),`@echo off\r\n"${process.execPath}" "${fake}" %*\r\n`);
 const env={...process.env,ARKELAB_DATA_DIR:data,PATH:bin+path.delimiter+process.env.PATH};delete env.ELECTRON_RUN_AS_NODE;
-const app=await electron.launch({executablePath:path.resolve(process.env.ARKE_PACKAGED_EXE||'release/v0.9.0/win-unpacked/ArkeLab Dev.exe'),env});
+const app=await electron.launch(launchOptions(env));
 try{
  const page=await app.firstWindow();installStateWait(page);
  await page.getByLabel('Active project',{exact:true}).selectOption(p.id);

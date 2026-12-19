@@ -3,7 +3,7 @@ import globals from "globals";
 import react from "eslint-plugin-react";
 
 export default [
-  { ignores: ["dist/**", "vendor/**", "native/**", "apps/**", "node_modules/**", ".test-artifacts/**", "release/**", "out/**"] },
+  { ignores: ["dist/**", "vendor/**", "native/**", "apps/**", "node_modules/**", ".test-artifacts/**", "release/**", "out/**", "tests/legacy-smoke/**"] },
   js.configs.recommended,
   {
     files: ["**/*.{js,mjs,jsx}"],

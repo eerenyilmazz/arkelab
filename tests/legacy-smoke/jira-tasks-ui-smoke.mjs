@@ -1,5 +1,6 @@
+import { openOverview } from "../smoke-helpers.mjs";
 import { _electron as electron } from "playwright";
-import { installStateWait } from "./wait-state.mjs";
+import { installStateWait } from "../wait-state.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";
@@ -14,7 +15,7 @@ const app = await electron.launch({ args: ["."], env });
 try {
   const page = await app.firstWindow();
   installStateWait(page);
-  await page.getByRole("heading", { name: "Continue production from here." }).waitFor();
+  await openOverview(page);
   await app.evaluate(() => {
     globalThis.fixturePosts = 0;
     globalThis.fixtureCreated = false;
@@ -96,7 +97,7 @@ try {
   });
   const originalIds = initial.tasks.map((t) => t.id);
   await page.reload();
-  await page.getByRole("heading", { name: "Continue production from here." }).waitFor();
+  await openOverview(page);
   await page
     .getByRole("navigation")
     .getByRole("button", { name: "Links", exact: true })

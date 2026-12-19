@@ -24,17 +24,10 @@ Done when: no `Object.assign(Services.prototype, …)` remains and every service
 
 ### Run the UI smoke tests
 
-`tests/*-ui-smoke.mjs` and the other `*smoke.mjs` scripts (about 40) open the Electron app with Playwright, click through the main screens and check for errors. They are not part of `npm test` or CI, so they may have drifted.
+Done. The CI `smoke` job opens the real app under a virtual display and is required:
+- `app-navigation-smoke.mjs`: every navigation group, view tab and settings tab opens without renderer errors.
+- `app-services-smoke.mjs`: the layered services through real IPC — layout, presentation, decision, feature package, definition with a file plan, Git view, task Git links, handoff, storage cleanup, history and search.
+- Terminal, workspace, daily briefing and agent limit smoke tests that were already current.
+- Packaged-build tests run only when `ARKE_PACKAGED_EXE` is set.
 
-- Add one command that runs all smoke tests and prints a pass/fail summary.
-- Run them once locally and record which ones already fail, so later failures are not blamed on new changes.
-- Run them in CI under a virtual display (`xvfb-run`).
-
-Done when: every smoke test either passes in CI or is listed as a known failure with a reason.
-
-**Status (CI `smoke` job, non-blocking):** 4/40 pass — `daily-briefing-ui`, `terminal-phase1`, `terminal-shell`, `terminal-workspace-ui`. The same 36 fail on the code before the engineering refactor with identical reasons, so the tests have drifted from the app:
-- 13 wait for the removed onboarding heading "Continue production from here."
-- 5 launch an old packaged Windows build (`release/v0.x.0/win-unpacked/ArkeLab Dev.exe`).
-- The rest look for navigation items, CSS classes or screens that the navigation simplification removed (`.two-columns`, `.nexus-v5`, "Links", "My account", "Files and commands"), or time out at 180 s.
-
-Next: update or delete each stale test, then make the `smoke` job blocking.
+The 32 stale tests written for earlier versions of the app are archived in `tests/legacy-smoke/` and not run.

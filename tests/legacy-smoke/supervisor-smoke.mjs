@@ -1,4 +1,5 @@
-import { installStateWait } from "./wait-state.mjs";
+import { openOverview } from "../smoke-helpers.mjs";
+import { installStateWait } from "../wait-state.mjs";
 import { _electron as electron } from "playwright";
 import fs from "node:fs";
 import path from "node:path";
@@ -24,7 +25,7 @@ let session;
 try {
   let page = await app.firstWindow();
   installStateWait(page);
-  await page.getByRole("heading", { name: "Continue production from here." }).waitFor();
+  await openOverview(page);
   await page.evaluate(() =>
     window.arke.call("preferences", { keepTerminalsOnClose: true }),
   );
@@ -57,7 +58,7 @@ try {
   );
   page = await app.firstWindow();
   installStateWait(page);
-  await page.getByRole("heading", { name: "Continue production from here." }).waitFor();
+  await openOverview(page);
   const restored = await page.evaluate(() => window.arke.call("state"));
   assert.equal(
     restored.sessions.find((s) => s.id === session.id).status,

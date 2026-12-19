@@ -1,4 +1,5 @@
-import { installStateWait } from "./wait-state.mjs";
+import { openOverview } from "../smoke-helpers.mjs";
+import { installStateWait } from "../wait-state.mjs";
 import { _electron as electron } from "playwright";
 import fs from "node:fs";
 import path from "node:path";
@@ -24,7 +25,7 @@ try {
   installStateWait(page);
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.getByRole("heading", { name: "Continue production from here." }).waitFor();
+  await openOverview(page);
   const nav = (name) =>
     page.getByRole("navigation").getByRole("button", { name, exact: true });
   await nav("Developer profiles").click();

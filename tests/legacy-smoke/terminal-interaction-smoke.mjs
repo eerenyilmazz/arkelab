@@ -1,5 +1,5 @@
 import { _electron as electron } from 'playwright';
-import { installStateWait } from './wait-state.mjs';
+import { installStateWait } from '../wait-state.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';

@@ -1,5 +1,6 @@
+import { openOverview } from "../smoke-helpers.mjs";
 import { _electron as electron } from 'playwright';
-import { installStateWait } from './wait-state.mjs';
+import { installStateWait } from '../wait-state.mjs';
 import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';
 const artifacts=path.resolve('.test-artifacts'),root=fs.mkdtempSync(path.join(artifacts,'migration-ui-')),folder=path.join(root,'project');fs.mkdirSync(folder);
 fs.writeFileSync(path.join(folder,'config.json'),'{"old":1,"personal":7}\n');fs.writeFileSync(path.join(folder,'package.json'),'{"dependencies":{"example":"^1.0.0"}}\n');
@@ -7,7 +8,7 @@ const env={...process.env,ARKELAB_DATA_DIR:path.join(root,'private')};delete env
 const app=await electron.launch({...(process.env.ARKE_PACKAGED_EXE?{executablePath:path.resolve(process.env.ARKE_PACKAGED_EXE)}:{args:['.']}),env});
 let currentPage;
 try{
-  const page=await app.firstWindow();currentPage=page;page.on('pageerror',error=>console.error('Migration renderer:',error.message));installStateWait(page);await page.getByRole('heading',{name:'Continue production from here.'}).waitFor();
+  const page=await app.firstWindow();currentPage=page;page.on('pageerror',error=>console.error('Migration renderer:',error.message));installStateWait(page);await openOverview(page);
   await app.evaluate(({dialog},folder)=>{dialog.showOpenDialog=async()=>({canceled:false,filePaths:[folder]});},folder);
   await page.getByRole('button',{name:'Link project',exact:true}).click();await page.locator('.project-link').filter({hasText:'project'}).click();
   await page.getByRole('navigation').getByRole('button',{name:'Templates',exact:true}).click();
