@@ -670,7 +670,6 @@ Object.assign(Services.prototype,Object.fromEntries(Object.entries(require('./da
 Object.assign(Services.prototype, require("./local-services.cjs"));
 Object.assign(Services.prototype, require("./file-packages.cjs"));
 Object.assign(Services.prototype, require('./ai-tools.cjs'));
-Object.assign(Services.prototype, require('./git-workspace.cjs'));
 // Facade methods for services that were moved out of the prototype mixins (ADR-007).
 const { servicesStore } = require("./infrastructure/services-store.cjs");
 const { LayoutService } = require("./application/layout-service.cjs");
@@ -711,6 +710,19 @@ Services.prototype.scopeSearch = function (scope, query) {
   });
   return this._scopeSearchService.run(scope, query);
 };
+const { GitWorkspaceService } = require("./application/git-workspace-service.cjs");
+const { projectGit } = require("./infrastructure/project-git.cjs");
+Services.prototype.gitWorkspace = function () {
+  return (this._gitWorkspaceService ||= new GitWorkspaceService({
+    git: projectGit((id) => this.project(id)),
+    changedFiles: (id) => this.gitFiles(id),
+    files: { read: (id, file) => this.fileRead(id, file) },
+  }));
+};
+Services.prototype.gitSummary = function (id) { return this.gitWorkspace().summary(id); };
+Services.prototype.gitCommitDetail = function (id, hash) { return this.gitWorkspace().commitDetail(id, hash); };
+Services.prototype.gitCommitDiff = function (id, hash, relative) { return this.gitWorkspace().commitDiff(id, hash, relative); };
+Services.prototype.gitFileDiff = function (id, relative, staged) { return this.gitWorkspace().fileDiff(id, relative, staged); };
 const { ReuseService } = require("./application/reuse-service.cjs");
 Services.prototype.reuse = function () {
   return (this._reuseService ||= new ReuseService({
