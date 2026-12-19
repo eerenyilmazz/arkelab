@@ -31,3 +31,10 @@ Done when: no `Object.assign(Services.prototype, …)` remains and every service
 - Run them in CI under a virtual display (`xvfb-run`).
 
 Done when: every smoke test either passes in CI or is listed as a known failure with a reason.
+
+**Status (CI `smoke` job, non-blocking):** 4/40 pass — `daily-briefing-ui`, `terminal-phase1`, `terminal-shell`, `terminal-workspace-ui`. The same 36 fail on the code before the engineering refactor with identical reasons, so the tests have drifted from the app:
+- 13 wait for the removed onboarding heading "Continue production from here."
+- 5 launch an old packaged Windows build (`release/v0.x.0/win-unpacked/ArkeLab Dev.exe`).
+- The rest look for navigation items, CSS classes or screens that the navigation simplification removed (`.two-columns`, `.nexus-v5`, "Links", "My account", "Files and commands"), or time out at 180 s.
+
+Next: update or delete each stale test, then make the `smoke` job blocking.
