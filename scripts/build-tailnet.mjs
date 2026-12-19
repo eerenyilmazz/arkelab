@@ -67,10 +67,21 @@ async function download(version, [name, sha256]) {
   fs.mkdirSync(work, { recursive: true });
   const file = path.join(work, name);
   fs.writeFileSync(file, data);
-  // tar reads both the .tar.gz and, on Windows 10 and later, the .zip. Git for Windows' own tar may come
-  // first on PATH and cannot read .zip, so Windows' tar is named.
-  const tar = process.platform === "win32" ? path.join(process.env.SystemRoot || "C:\\Windows", "System32", "tar.exe") : "tar";
-  execFileSync(tar, ["-xf", file, "-C", work], { stdio: "inherit" });
+  try {
+    if (name.endsWith(".zip")) {
+      // Windows' tar (bsdtar) stops at an entry of Go's .zip ("empty or unreadable filename"), so .NET's
+      // ZipFile extracts it. The paths reach PowerShell as environment variables, never inside the command.
+      const powershell = path.join(process.env.SystemRoot || "C:\\Windows", "System32", "WindowsPowerShell", "v1.0", "powershell.exe");
+      execFileSync(powershell, ["-NoProfile", "-NonInteractive", "-Command",
+        "$ErrorActionPreference = 'Stop'; Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::ExtractToDirectory($env:ARKELAB_GO_ZIP, $env:ARKELAB_GO_DIR)"],
+      { env: { ...process.env, ARKELAB_GO_ZIP: file, ARKELAB_GO_DIR: work }, stdio: "inherit" });
+    } else {
+      execFileSync("tar", ["-xf", file, "-C", work], { stdio: "inherit" });
+    }
+  } catch (error) {
+    fs.rmSync(work, { recursive: true, force: true });
+    throw Error("Could not extract the downloaded Go: " + error.message);
+  }
   fs.rmSync(file);
   fs.rmSync(home, { recursive: true, force: true });
   fs.renameSync(work, home);
