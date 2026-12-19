@@ -712,7 +712,14 @@ Services.prototype.decisionSave = function (projectId, values) {
 Services.prototype.recordsClear = function (type) {
   return (this._historyService ||= new HistoryService({ store: servicesStore(this) })).clear(type);
 };
-Object.assign(Services.prototype, require("./scope-search.cjs"));
+const { ScopeSearchService } = require("./application/scope-search-service.cjs");
+Services.prototype.scopeSearch = function (scope, query) {
+  this._scopeSearchService ||= new ScopeSearchService({
+    projects: { get: (id) => this.project(id), all: () => this.data.projects },
+    search: (projectId, text) => this.contextSearch(projectId, text),
+  });
+  return this._scopeSearchService.run(scope, query);
+};
 Object.assign(Services.prototype, require("./async-index.cjs"));
 Object.assign(Services.prototype, require("./handoff-record.cjs"));
 Object.assign(Services.prototype, require("./migrations.cjs"));
