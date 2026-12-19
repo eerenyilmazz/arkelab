@@ -24,7 +24,8 @@ test("connecting stores the repository top level and refuses unsafe branch names
   const { work, s } = fixture(t);
   fs.mkdirSync(path.join(work, "sub"));
   await s.teamConnect(path.join(work, "sub"));
-  assert.equal(s.data.team.path, fs.realpathSync(work));
+  // native realpath expands Windows 8.3 short names (RUNNER~1) the way Git reports the top level.
+  assert.equal(s.data.team.path, fs.realpathSync.native(work));
   assert.equal(s.data.team.branch, "main");
   await assert.rejects(s.teamConnect(work, "a..b"), /Invalid remote branch/);
   await assert.rejects(s.teamConnect(work, "-x"), /Invalid remote branch/);
