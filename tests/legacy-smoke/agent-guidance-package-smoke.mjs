@@ -1,4 +1,4 @@
-import { launchOptions } from "./smoke-helpers.mjs";
+import { launchOptions } from "../smoke-helpers.mjs";
 import {_electron as electron} from 'playwright';
 import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';
 fs.mkdirSync(path.resolve('.test-artifacts'),{recursive:true});const root=fs.mkdtempSync(path.resolve('.test-artifacts/guidance-package-')),env={...process.env,ARKELAB_DATA_DIR:path.join(root,'app-data')};delete env.ELECTRON_RUN_AS_NODE;

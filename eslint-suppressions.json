@@ -117,11 +117,6 @@
       "count": 1
     }
   },
-  "tests/services-smoke.mjs": {
-    "no-unused-vars": {
-      "count": 1
-    }
-  },
   "tests/task-workflow.test.mjs": {
     "no-unused-vars": {
       "count": 1

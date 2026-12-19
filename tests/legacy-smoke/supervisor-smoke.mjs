@@ -1,5 +1,5 @@
-import { openOverview } from "./smoke-helpers.mjs";
-import { installStateWait } from "./wait-state.mjs";
+import { openOverview } from "../smoke-helpers.mjs";
+import { installStateWait } from "../wait-state.mjs";
 import { _electron as electron } from "playwright";
 import fs from "node:fs";
 import path from "node:path";

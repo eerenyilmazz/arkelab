@@ -1,4 +1,4 @@
-import { launchOptions } from './smoke-helpers.mjs';import {_electron as electron} from 'playwright';import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {installStateWait} from './wait-state.mjs';
+import { launchOptions } from '../smoke-helpers.mjs';import {_electron as electron} from 'playwright';import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {installStateWait} from '../wait-state.mjs';
 const root=fs.mkdtempSync(path.resolve('.test-artifacts/nexus15-')),source=path.join(root,'source');fs.mkdirSync(source);const env={...process.env,ARKELAB_DATA_DIR:path.join(root,'data')};delete env.ELECTRON_RUN_AS_NODE;
 const app=await electron.launch(launchOptions(env));
 try{

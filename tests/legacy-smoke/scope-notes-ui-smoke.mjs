@@ -1,7 +1,7 @@
-import { launchOptions } from "./smoke-helpers.mjs";
+import { launchOptions } from "../smoke-helpers.mjs";
 import {_electron as electron} from 'playwright';
 import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {createRequire} from 'node:module';
-const require=createRequire(import.meta.url),{Services}=require('../electron/services.cjs');
+const require=createRequire(import.meta.url),{Services}=require('../../electron/services.cjs');
 const root=fs.mkdtempSync(path.resolve('.test-artifacts/scope-ui-')),source=path.join(root,'source'),data=path.join(root,'data');fs.mkdirSync(source);
 const s=new Services(path.join(data,'state.json')),p=s.addProject(source);
 if(process.env.ARKE_SCOPE_SHARE_TEST){s.data.sharedProjectNotes=[{id:'test-shared-note',workspaceId:p.workspaceId,key:'common-project-v1',name:'Shared project',notes:{purpose:'Shared project purpose',rules:'Shared project rule'}}];s.save();}

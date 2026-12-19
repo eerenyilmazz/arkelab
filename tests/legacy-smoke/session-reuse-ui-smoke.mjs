@@ -1,11 +1,11 @@
-import { launchOptions } from "./smoke-helpers.mjs";
+import { launchOptions } from "../smoke-helpers.mjs";
 import {_electron as electron} from 'playwright';
-import {installStateWait} from './wait-state.mjs';
+import {installStateWait} from '../wait-state.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
-const require=createRequire(import.meta.url),{Services}=require('../electron/services.cjs');
+const require=createRequire(import.meta.url),{Services}=require('../../electron/services.cjs');
 const root=fs.mkdtempSync(path.resolve('.test-artifacts/session-reuse-ui-'));
 const source=path.join(root,'project'),bin=path.join(root,'bin'),data=path.join(root,'data'),log=path.join(root,'input.json');
 fs.mkdirSync(source);fs.mkdirSync(bin);

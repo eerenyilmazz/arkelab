@@ -1,6 +1,6 @@
-import { openOverview } from "./smoke-helpers.mjs";
+import { openOverview } from "../smoke-helpers.mjs";
 import { _electron as electron } from 'playwright';
-import { installStateWait } from './wait-state.mjs';
+import { installStateWait } from '../wait-state.mjs';
 import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';
 const artifacts=path.resolve('.test-artifacts'),root=fs.mkdtempSync(path.join(artifacts,'migration-ui-')),folder=path.join(root,'project');fs.mkdirSync(folder);
 fs.writeFileSync(path.join(folder,'config.json'),'{"old":1,"personal":7}\n');fs.writeFileSync(path.join(folder,'package.json'),'{"dependencies":{"example":"^1.0.0"}}\n');
