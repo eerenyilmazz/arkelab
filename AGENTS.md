@@ -18,7 +18,8 @@ Rules for anyone changing this repository, human or agent. The architecture targ
 ## Quality gates
 - New logic gets tests (`node --test`, files in `tests/*.test.mjs`). Existing tests must keep passing and must not be weakened.
 - `npm run verify` (tests and build) passes before a pull request.
-- New and touched files use `// @ts-check` with JSDoc types once the lint setup lands.
+- `npm run lint` and `npm run typecheck` pass. Existing lint findings are recorded in `eslint-suppressions.json`; new code may not add any, and fixing one means running `npx eslint . --prune-suppressions`.
+- New files and files you substantially change start with `// @ts-check` and use JSDoc types; `tsc` only checks those files.
 
 ## Product rules
 - Visible UI text lives in `src/locales/en.json` and is referenced with `msg("m_…")`; run `npm run i18n:extract`.
