@@ -667,7 +667,6 @@ Object.assign(Services.prototype, require("./runs.cjs"));
 Object.assign(Services.prototype, require("./workflow-engine.cjs"));
 Object.assign(Services.prototype,Object.fromEntries(Object.entries(require('./daily-routines.cjs')).filter(([name])=>name.startsWith('routine'))));
 Object.assign(Services.prototype, require("./local-services.cjs"));
-Object.assign(Services.prototype, require("./file-packages.cjs"));
 Object.assign(Services.prototype, require('./ai-tools.cjs'));
 // Facade methods for services that were moved out of the prototype mixins (ADR-007).
 const { servicesStore } = require("./infrastructure/services-store.cjs");
@@ -709,6 +708,20 @@ Services.prototype.scopeSearch = function (scope, query) {
   });
   return this._scopeSearchService.run(scope, query);
 };
+const { FilePackageService } = require("./application/file-package-service.cjs");
+Services.prototype.filePackages = function () {
+  return (this._filePackageService ||= new FilePackageService({
+    store: servicesStore(this),
+    projects: { get: (id) => this.project(id) },
+    files: { read: (id, file) => this.fileRead(id, file), optional: (id, file) => this.fileOptional(id, file) },
+    planFiles: (id, effects, source) => this.filesPlan(id, effects, source),
+    merge: (local, base, incoming) => this.mergeText(path.join(path.dirname(this.file), "merge-temp"), local, base, incoming),
+  }));
+};
+Services.prototype.bundleValidate = function (raw) { return this.filePackages().validate(raw); };
+Services.prototype.bundleSave = function (raw) { return this.filePackages().save(raw); };
+Services.prototype.bundleCapture = function (projectId, values) { return this.filePackages().capture(projectId, values); };
+Services.prototype.bundlePlan = function (projectId, bundleId, version, input) { return this.filePackages().plan(projectId, bundleId, version, input); };
 const { TaskGitService } = require("./application/task-git-service.cjs");
 Services.prototype.taskGit = function () {
   return (this._taskGitService ||= new TaskGitService({
