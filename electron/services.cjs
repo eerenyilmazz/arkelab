@@ -667,7 +667,6 @@ Object.assign(Services.prototype, (({ branchSlug, cardKey, ...methods }) => meth
 Object.assign(Services.prototype, require("./runs.cjs"));
 Object.assign(Services.prototype, require("./workflow-engine.cjs"));
 Object.assign(Services.prototype,Object.fromEntries(Object.entries(require('./daily-routines.cjs')).filter(([name])=>name.startsWith('routine'))));
-Object.assign(Services.prototype, require("./team-git.cjs"));
 Object.assign(Services.prototype, require("./packages.cjs"));
 Object.assign(Services.prototype, require("./local-services.cjs"));
 Object.assign(Services.prototype, require("./file-packages.cjs"));
@@ -714,6 +713,19 @@ Services.prototype.scopeSearch = function (scope, query) {
   });
   return this._scopeSearchService.run(scope, query);
 };
+const { TeamCatalogService } = require("./application/team-catalog-service.cjs");
+const { teamRepository } = require("./infrastructure/team-repository.cjs");
+Services.prototype.teamCatalog = function () {
+  return (this._teamCatalogService ||= new TeamCatalogService({
+    store: servicesStore(this),
+    repo: teamRepository(() => path.dirname(this.file)),
+    catalog: { preview: (raw) => this.catalogPreview(raw), exportCatalog: () => this.catalogExport() },
+  }));
+};
+Services.prototype.teamConnect = function (folder, branch = "main") { return this.teamCatalog().connect(folder, branch); };
+Services.prototype.teamDownload = function () { return this.teamCatalog().download(); };
+Services.prototype.teamPlan = function () { return this.teamCatalog().plan(); };
+Services.prototype.teamWrite = function (planHash) { return this.teamCatalog().write(planHash); };
 const { MigrationService } = require("./application/migration-service.cjs");
 Services.prototype.migrations = function () {
   return (this._migrationService ||= new MigrationService({
