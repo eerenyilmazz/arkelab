@@ -261,6 +261,7 @@ docs/              Architecture and mobile access documentation
 - [Architecture and decision records](docs/architecture.md)
 - [Mobile access](docs/mobile-access.md)
 - [Roadmap](docs/roadmap.md)
+- [Agent and contributor rules](AGENTS.md)
 - [Mobile app](apps/mobile/README.md)
 - [Design system](DESIGN.md)
 - [Plugins](plugins/README.md)

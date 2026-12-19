@@ -94,3 +94,16 @@ Status: accepted · Date: 2026-12-13 · Off by default (Preferences → Agent to
 The JSON/text schema 1 adapter only produces a reviewed file plan. JSON uses add/assert/set/remove/rename with the expected old value; text uses exact match/count and a 256KB output limit per step. The migration version/hash and the result hashes are recorded in arkelab.migrations.json. Reapplying never overwrites a personal change; rollback goes through the shared journal/rollback ledger. The dependency version plan uses a separate kind; it does no install/lock/lifecycle operation. CLI/MCP plans need an explicit packages permission and a separate token-bound apply.
 
 Visible JSX text is kept in a central catalog (`src/locales/en.json`); source enum/IPC fields stay outside the catalog. AST extraction/check is a development tool; the Babel parser is not a production runtime dependency.
+
+## ADR-007 — Layered services instead of prototype mixins
+
+Today `Services` is assembled from about 30 modules with `Object.assign(Services.prototype, …)`. Every module shares `this.data` and can call any other method, so dependencies are implicit and a module cannot be tested on its own.
+
+Target layout, reached step by step (strangler pattern), never as a rewrite:
+
+- `electron/domain/` — pure rules (task board, branch names, policy evaluation). No Electron, `fs`, `child_process` or network.
+- `electron/application/` — use cases. Dependencies come in through the constructor (`new TaskService({ store, git, clock })`).
+- `electron/infrastructure/` — JSON store, Git, PTY, GitHub, Jira, file system.
+- `Services` stays as a thin facade that delegates to the new services, so IPC, the CLI/MCP bridge and the mobile gateway keep the same contract.
+
+Dependencies point inward only: infrastructure → application → domain. A module moves only together with tests that pin its current behavior. JavaScript stays; type safety comes from `// @ts-check` and JSDoc, not a TypeScript rewrite.
