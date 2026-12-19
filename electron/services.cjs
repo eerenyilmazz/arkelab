@@ -663,7 +663,6 @@ for (const key of [
   "gitFiles",
 ])
   Services.prototype[key] = tools[key];
-Object.assign(Services.prototype, require("./team.cjs"));
 Object.assign(Services.prototype, (({ branchSlug, cardKey, ...methods }) => methods)(require("./task-git.cjs")));
 Object.assign(Services.prototype, require("./runs.cjs"));
 Object.assign(Services.prototype, require("./workflow-engine.cjs"));
@@ -717,6 +716,31 @@ Services.prototype.scopeSearch = function (scope, query) {
     search: (projectId, text) => this.contextSearch(projectId, text),
   });
   return this._scopeSearchService.run(scope, query);
+};
+const { KnowledgePackageService } = require("./application/knowledge-package-service.cjs");
+const { CatalogService } = require("./application/catalog-service.cjs");
+const { UsageService } = require("./application/usage-service.cjs");
+const validateBundle = (bundle) => require("./file-packages.cjs").bundleValidate(bundle);
+Services.prototype.knowledgePackages = function () {
+  return (this._knowledgePackages ||= new KnowledgePackageService({ store: servicesStore(this), projects: { get: (id) => this.project(id) }, validateBundle, newId: randomUUID }));
+};
+Services.prototype.catalogService = function () {
+  return (this._catalogService ||= new CatalogService({
+    store: servicesStore(this),
+    validateBundle,
+    merge: (local, base, incoming) => this.mergeText(path.join(path.dirname(this.file), "merge-temp"), local, base, incoming),
+    newId: randomUUID,
+  }));
+};
+Services.prototype.packageSave = function (values) { return this.knowledgePackages().save(values); };
+Services.prototype.packagePin = function (projectId, packageId) { return this.knowledgePackages().pin(projectId, packageId); };
+Services.prototype.catalogExport = function () { return this.catalogService().exportCatalog(); };
+Services.prototype.catalogPreview = function (raw) { return this.catalogService().preview(raw); };
+Services.prototype.catalogAccept = function (id, resolution) { return this.catalogService().accept(id, resolution); };
+Services.prototype.catalogMergePlan = function (id) { return this.catalogService().mergePlan(id); };
+Services.prototype.catalogDefer = function (id) { return this.catalogService().defer(id); };
+Services.prototype.usageAdd = function (event) {
+  return (this._usageService ||= new UsageService({ store: servicesStore(this), projects: { get: (id) => this.project(id) } })).add(event);
 };
 const { ProjectDefinitionService } = require("./application/project-definition-service.cjs");
 Services.prototype.projectDefinitionService = function () {
