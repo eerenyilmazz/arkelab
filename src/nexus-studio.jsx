@@ -1,6 +1,6 @@
 import { msg } from './i18n.mjs';
 import React,{useEffect,useRef,useState} from 'react';
-import {X,Plus,Play,Square,FileText,Network,FolderOpen,GitBranch,Activity,User,Repeat2,Search,ArrowUpRight} from 'lucide-react';
+import {X,Plus,Play,Square,FileText,FolderOpen,Repeat2} from 'lucide-react';
 import {NexusCode} from './nexus-code.jsx';
 import {GitWorkspace} from './git-workspace.jsx';
 import {UsageReport} from './usage-report.jsx';

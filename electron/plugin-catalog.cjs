@@ -29,7 +29,7 @@ function linkOf(l) {
   exact(l, ["repo", "ref", "path", "sha256", "digest"], "link");
   if (typeof l.repo !== "string" || !/^[A-Za-z0-9][A-Za-z0-9._-]{0,99}\/[A-Za-z0-9._-]{1,100}$/.test(l.repo)) throw Error("link.repo must be in owner/name format");
   if (typeof l.ref !== "string" || !/^[0-9a-f]{40}$/.test(l.ref)) throw Error("link.ref must be a 40-character commit (pinned version)");
-  if (typeof l.path !== "string" || !/^[A-Za-z0-9._\/-]{1,200}$/.test(l.path) || l.path.startsWith("/") || l.path.split("/").includes("..")) throw Error("Invalid link.path");
+  if (typeof l.path !== "string" || !/^[A-Za-z0-9._/-]{1,200}$/.test(l.path) || l.path.startsWith("/") || l.path.split("/").includes("..")) throw Error("Invalid link.path");
   // Single file: sha256. Folder (multi-file skill package): digest. Exactly one of them.
   if ((l.sha256 === undefined) === (l.digest === undefined)) throw Error("link needs sha256 (file) or digest (folder)");
   const hash = l.sha256 === undefined ? l.digest : l.sha256;

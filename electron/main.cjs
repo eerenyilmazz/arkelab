@@ -4,7 +4,7 @@ const appIcon = process.platform === "win32"
   ? path.join(app.isPackaged ? process.resourcesPath : path.join(__dirname, "..", "assets"), "app-icon.ico")
   : path.join(__dirname, "..", "assets", "app-icon.png");
 const { randomUUID } = require("node:crypto");
-const { Services } = require("./services.cjs");
+require("./services.cjs"); // loaded early on purpose; Services is used through profiles.cjs
 const { Profiles } = require("./profiles.cjs");
 const fs = require("node:fs");
 const providers = require("./providers.cjs");
