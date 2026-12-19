@@ -1,6 +1,6 @@
 import { msg } from './i18n.mjs';
 import React,{useEffect,useState,useRef} from 'react';
-import {Copy,ClipboardPaste,Layers,Play,Plus,ArrowUpRight,History,RefreshCw,Square,GitBranch,TerminalSquare,Check,ChevronRight} from 'lucide-react';
+import {Copy,ClipboardPaste,Layers,Play,Plus,ArrowUpRight,History,Square,GitBranch,TerminalSquare} from 'lucide-react';
 import {FlowGraph,TemplateGallery,stepNames,statusNames} from './workflow-flow.jsx';
 import {WorkflowPicker} from './workflow-picker.jsx';
 import './routines.css';

@@ -27,7 +27,7 @@ const safe = {
       .toString(),
 };
 test("Jira read adapter scopes project, preserves cache on errors and never exports credentials", async (t) => {
-  const { s, p, root } = fixture(t);
+  const { s, p } = fixture(t);
   let fail = false,
     calls = 0;
   const adapter = new Integrations(s, safe, async (url, options) => {

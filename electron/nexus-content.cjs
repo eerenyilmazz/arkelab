@@ -1,4 +1,4 @@
-const {randomUUID,createHash}=require('node:crypto');
+const {randomUUID}=require('node:crypto');
 const kinds=new Set(['drawing','calendar','document','diagram','markdown','memory','team']);
 const id=v=>typeof v==='string'&&/^[a-zA-Z0-9:_-]{1,100}$/.test(v)&&!['__proto__','constructor','prototype'].includes(v);
 function text(v,max=200000){if(typeof v!=='string'||v.length>max)throw Error('Invalid Nexus text');return v;}

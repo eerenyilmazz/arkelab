@@ -7,7 +7,6 @@ import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url),{Services}=require('../electron/services.cjs'),tools=require('../electron/tool-catalog.cjs'),plugins=require('../electron/plugin-catalog.cjs'),toolFetch=require('../electron/tool-fetch.cjs'),notes=require('../electron/scope-notes.cjs');
 const COMMIT='c'.repeat(40),DIR='skills/pack';
 const FILES={'SKILL.md':'# Package skill\nuse python scripts/search.py\n','scripts/search.py':'print("ara")\n','data/colors.csv':'a,b\n1,2\n','reference/ek.md':'# ek\n'};
-const blob=(name)=>toolFetch.blobSha(Buffer.from(FILES[name]));
 const treeRows=(files=FILES)=>Object.keys(files).map(name=>({path:DIR+'/'+name,type:'blob',mode:'100644',sha:toolFetch.blobSha(Buffer.from(files[name])),size:Buffer.byteLength(files[name])}));
 function fakeGithub(calls,{files=FILES,extra=[],tamper=null}={}){
  return async(url)=>{calls.push(String(url));

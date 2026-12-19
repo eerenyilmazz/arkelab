@@ -6,7 +6,6 @@ const { execFile } = require("node:child_process");
 const { promisify } = require("node:util");
 const exec = promisify(execFile);
 const board = require("./task-board.cjs");
-const columns = board.columns;
 // Studios and workspaces were removed: tools turned on in parent scopes move to global, notes move to the related projects; shared layout records are deleted.
 function dropStudios(data) {
   const old = data.studios || data.workspaces || (data.projects || []).some((p) => "workspaceId" in p);
@@ -555,7 +554,7 @@ class Services {
     if (
       ["switch", "branch-create"].includes(action) &&
       (typeof value !== "string" ||
-        !/^(?!-)(?!.*(?:\.\.|\/\/|@\{|[~^:?*\[\\\s]))[A-Za-z0-9._/-]+(?<![./])$/.test(value))
+        !/^(?!-)(?!.*(?:\.\.|\/\/|@\{|[~^:?*[\\\s]))[A-Za-z0-9._/-]+(?<![./])$/.test(value))
     )
       throw Error("Invalid Git branch name");
     if (action === "switch") {

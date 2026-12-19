@@ -9,7 +9,7 @@ import { createOsc52Provider, pasteTerminalText, quoteTerminalPath, readTerminal
 import { handleTerminalKey, terminalPlatform } from "./terminal-keymap.mjs";
 import { coerceMacShiftSelection, cursorMoveSequence } from "./mouse.mjs";
 import { readTerminalSettings } from "./terminal-settings.mjs";
-import { TERMINAL_FONT_FAMILY, TERMINAL_MINIMUM_CONTRAST_RATIO, searchDecorations, themeById } from "./themes.mjs";
+import { searchDecorations, themeById } from "./themes.mjs";
 import { MAX_WEBGL_TERMINALS, canUseWebglRenderer, claimWebglSlot, elementHasTransform, isSoftwareWebglRenderer, releaseWebglSlot, terminalSurfaceVisible } from "./webgl-budget.mjs";
 const webglSlots = new Set();
 const webglWaiters = new Set();

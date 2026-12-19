@@ -25,7 +25,7 @@ try {
   await page
     .getByRole("heading", { name: "ArkeLab", exact: true, level: 2 })
     .waitFor();
-  const state = await page.evaluate(() => window.arke.call("state"));
+  await page.evaluate(() => window.arke.call("state"));
   await page.getByRole("button", { name: "Terminals", exact: true }).click();
   for (const provider of ["claude", "codex"]) {
     await page

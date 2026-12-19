@@ -120,7 +120,7 @@ test('starter md files, role-narrowed lists, tiers, role boundaries, review date
   const s = service(); company.catalog(s);
   const cat = company.catalog(s);
   assert.ok(cat.templates.find(item => item.id === 'web').docs.some(file => file.name === 'web-checklist.md'));
-  const qa = cat.roles.find(item => item.id === 'qa-security'), fe = cat.roles.find(item => item.id === 'frontend-developer');
+  const qa = cat.roles.find(item => item.id === 'qa-security');
   apply(s, { kind: 'role', values: { ...qa, doesNot: 'Does not change production code', handoff: 'backend-developer does the fix', evals: [{ task: 'Test the sign-in form', criteria: 'Has reproducible steps' }] } });
   const web = cat.templates.find(item => item.id === 'web');
   apply(s, { kind: 'template', values: { ...web, docs: [

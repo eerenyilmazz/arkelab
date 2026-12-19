@@ -5,9 +5,6 @@
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
-const { execFile } = require("node:child_process");
-const { promisify } = require("node:util");
-const run = promisify(execFile);
 
 const home = () => os.homedir();
 const keepDays = 120;
@@ -204,7 +201,7 @@ function prune(index) {
   for (const key of Object.keys(index.tasks || {})) if (key.slice(0, 10) < cutoff) delete index.tasks[key];
   const hourCutoff = hourKey(Date.now() - 3 * 86400000);
   for (const key of Object.keys(index.hours)) if (key.slice(0, 13) < hourCutoff) delete index.hours[key];
-  for (const [file, state] of Object.entries(index.files)) if (!fs.existsSync(file)) delete index.files[file];
+  for (const [file] of Object.entries(index.files)) if (!fs.existsSync(file)) delete index.files[file];
 }
 
 const scans = new Map();
