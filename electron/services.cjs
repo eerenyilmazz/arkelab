@@ -667,7 +667,6 @@ Object.assign(Services.prototype, (({ branchSlug, cardKey, ...methods }) => meth
 Object.assign(Services.prototype, require("./runs.cjs"));
 Object.assign(Services.prototype, require("./workflow-engine.cjs"));
 Object.assign(Services.prototype,Object.fromEntries(Object.entries(require('./daily-routines.cjs')).filter(([name])=>name.startsWith('routine'))));
-Object.assign(Services.prototype, require("./packages.cjs"));
 Object.assign(Services.prototype, require("./local-services.cjs"));
 Object.assign(Services.prototype, require("./file-packages.cjs"));
 Object.assign(Services.prototype, require('./reuse.cjs'));
@@ -713,6 +712,18 @@ Services.prototype.scopeSearch = function (scope, query) {
   });
   return this._scopeSearchService.run(scope, query);
 };
+const { FeaturePackageService } = require("./application/feature-package-service.cjs");
+Services.prototype.featurePackages = function () {
+  return (this._featurePackageService ||= new FeaturePackageService({
+    store: servicesStore(this),
+    projects: { get: (id) => this.project(id) },
+    files: { ...projectFiles(this), read: (id, file) => this.fileRead(id, file), write: (id, file, content, hash) => this.fileWrite(id, file, content, hash) },
+    newId: randomUUID,
+  }));
+};
+Services.prototype.featurePlan = function (projectId, type) { return this.featurePackages().plan(projectId, type); };
+Services.prototype.featureApply = function (id, hash) { return this.featurePackages().apply(id, hash); };
+Services.prototype.projectCheck = function (projectId) { return this.featurePackages().check(projectId); };
 const { TeamCatalogService } = require("./application/team-catalog-service.cjs");
 const { teamRepository } = require("./infrastructure/team-repository.cjs");
 Services.prototype.teamCatalog = function () {
