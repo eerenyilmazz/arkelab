@@ -1,11 +1,18 @@
-// @ts-nocheck
-// Moved verbatim from reuse.cjs (ADR-007); types are added in a later change.
+// @ts-check
+// Moved verbatim from reuse.cjs (ADR-007).
 const { expand } = require("../domain/template-placeholders.cjs");
 
 /** Saves working code as a snapshot or parameterized template, reviews agent drafts and plans installing a saved template. */
 class ReuseService {
   constructor({ store, projects, scan, files, planFiles, bundles, newId, now = () => new Date().toISOString() }) {
-    Object.assign(this, { store, projects, scan, files, planFiles, bundles, newId, now });
+    this.store = store;
+    this.projects = projects;
+    this.scan = scan;
+    this.files = files;
+    this.planFiles = planFiles;
+    this.bundles = bundles;
+    this.newId = newId;
+    this.now = now;
   }
 
 

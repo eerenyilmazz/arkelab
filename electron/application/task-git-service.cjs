@@ -1,14 +1,19 @@
-// @ts-nocheck
+// @ts-check
 // Board ↔ Git: cards find their commits and branches by issue key (ARKE-12), like Jira's development panel.
 // Automation stays on safe signals: work referencing a card moves it into progress, and a referencing
 // commit that reached the default branch sets the card's "merged" flag. Done still needs a person.
-// Moved verbatim from task-git.cjs (ADR-007); types are added in a later change.
+// Moved verbatim from task-git.cjs (ADR-007).
 const { keysIn, cardKey, branchSlug, automationActor, startable, progressPath } = require("../domain/task-git.cjs");
 
 class TaskGitService {
   /** `gitIn(cwd, args)` reads Git output; `switchBranch(projectId, action, branch)` runs the app's own Git action; `board` is the task board rules module. */
   constructor({ store, projects, gitIn, switchBranch, board, now = () => new Date().toISOString() }) {
-    Object.assign(this, { store, projects, gitIn, switchBranch, board, now });
+    this.store = store;
+    this.projects = projects;
+    this.gitIn = gitIn;
+    this.switchBranch = switchBranch;
+    this.board = board;
+    this.now = now;
   }
 
   // Walks only transitions the board allows (todo → ready → in_progress), recording each step.
@@ -26,6 +31,7 @@ class TaskGitService {
 
 
   // writer: { comment(task, text), move(task, status) } supplied by the app so Jira cards go through Jira first.
+  /** @param {string} projectId @param {{ writer?: { comment: Function, move: Function } }} [options] */
   async links(projectId, { writer } = {}) {
     const data = this.store.state();
     const project = this.projects.get(projectId);
@@ -110,6 +116,7 @@ class TaskGitService {
     return { repository: true, currentBranch, defaultBranch, byKey, changed, notes, automation: project.gitAutomation !== false };
   }
 
+  /** @param {string} taskId @param {string} [name] @param {string | null} [actor] @param {{ writer?: { comment: Function } }} [options] */
   async startBranch(taskId, name, actor, { writer } = {}) {
     const data = this.store.state();
     const task = data.tasks.find((t) => t.id === taskId);

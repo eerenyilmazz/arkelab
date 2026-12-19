@@ -1,4 +1,4 @@
-// @ts-nocheck
+// @ts-check
 // Board ↔ Git rules: issue keys in commits and branch names, and the suggested branch name. Moved verbatim from task-git.cjs.
 
 const keyPattern = /\b([A-Za-z][A-Za-z0-9]{0,9}-\d+)\b/g;

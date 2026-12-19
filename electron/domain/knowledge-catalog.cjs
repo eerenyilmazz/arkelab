@@ -1,5 +1,5 @@
-// @ts-nocheck
-// Pure rules for knowledge packages and the shared catalog. Moved verbatim from team.cjs; typed later.
+// @ts-check
+// Pure rules for knowledge packages and the shared catalog. Moved verbatim from team.cjs.
 const { createHash } = require("node:crypto");
 const digest = (value) =>
   createHash("sha256").update(JSON.stringify(value)).digest("hex");

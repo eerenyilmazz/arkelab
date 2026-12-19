@@ -1,11 +1,15 @@
-// @ts-nocheck
-// Moved verbatim from team.cjs (ADR-007); types are added in a later change.
+// @ts-check
+// Moved verbatim from team.cjs (ADR-007).
 const { digest, cleanCatalog, catalog } = require("../domain/knowledge-catalog.cjs");
 
 /** Saves knowledge packages and pins them to projects. */
 class KnowledgePackageService {
   constructor({ store, projects, validateBundle, newId, now = () => new Date().toISOString() }) {
-    Object.assign(this, { store, projects, validateBundle, newId, now });
+    this.store = store;
+    this.projects = projects;
+    this.validateBundle = validateBundle;
+    this.newId = newId;
+    this.now = now;
   }
 
   /** @param {any} raw */

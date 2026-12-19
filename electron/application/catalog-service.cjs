@@ -1,12 +1,16 @@
-// @ts-nocheck
-// Moved verbatim from team.cjs (ADR-007); types are added in a later change.
+// @ts-check
+// Moved verbatim from team.cjs (ADR-007).
 const { digest, cleanCatalog, identity, catalog } = require("../domain/knowledge-catalog.cjs");
 
 /** Exports the shared catalog and turns an incoming catalog into proposals to accept, merge or defer. */
 class CatalogService {
   /** `merge(local, base, incoming)` runs the three-way text merge. */
   constructor({ store, validateBundle, merge, newId, now = () => new Date().toISOString() }) {
-    Object.assign(this, { store, validateBundle, merge, newId, now });
+    this.store = store;
+    this.validateBundle = validateBundle;
+    this.merge = merge;
+    this.newId = newId;
+    this.now = now;
   }
 
   /** @param {any} raw */
