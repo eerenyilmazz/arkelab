@@ -45,7 +45,7 @@ try {
   await page.locator(".app").waitFor();
   await page.setViewportSize({ width: 1512, height: 1000 });
   await page.locator(".terminal-workspace").waitFor();
-  const projectId = await page.evaluate(
+  await page.evaluate(
     async () => (await window.arke.call("state")).projects[0].id,
   );
   await page.getByRole("button", { name: "Shell", exact: true }).click();

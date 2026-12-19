@@ -104,15 +104,12 @@ export function PackageOperations({ state, project, call, update }) {
 }
 import {
   Plus,
-  ArrowUpRight,
   RefreshCw,
   FileText,
   GitBranch,
-  Check,
   Play,
   Download,
   Upload,
-  ShieldCheck,
 } from "lucide-react";
 
 export function ProfilesPage({ state, update, onSwitch, call }) {

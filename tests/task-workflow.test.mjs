@@ -87,7 +87,6 @@ test("ARKE-5 can be imported by key when the Jira search returns no cards", asyn
       } },
   });
   workflow.jira.save({ projectId: project.id, type: "jira", site: "https://team.atlassian.net", email: "dev@example.com", projectKey: "ARKE", token: "test" });
-  const connection = services.data.integrations[0];
   assert.equal((await workflow.list(project.id)).tasks.length, 0);
   const checked = await workflow.check(project.id, "ARKE-5");
   assert.deepEqual(checked.matches.map((item) => item.key), ["ARKE-5"]);

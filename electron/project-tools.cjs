@@ -203,7 +203,7 @@ module.exports = {
           lines: value.content
             .split("\n")
             .map((line) =>
-              /(api[_-]?key|access[_-]?token|token|password|client[_-]?secret|secret|authorization)\s*['"]?\s*[:=]\s*(?:['"][^'"]{8,}|[a-zA-Z0-9_.\/+-]{12,})/i.test(
+              /(api[_-]?key|access[_-]?token|token|password|client[_-]?secret|secret|authorization)\s*['"]?\s*[:=]\s*(?:['"][^'"]{8,}|[a-zA-Z0-9_./+-]{12,})/i.test(
                 line,
               )
                 ? "[Secret-like line not indexed]"

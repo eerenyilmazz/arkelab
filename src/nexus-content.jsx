@@ -1,7 +1,7 @@
 import { msg } from './i18n.mjs';
 import React,{useEffect,useRef,useState} from 'react';
 import {UnderstandGraph} from './understand-graph.jsx';
-import {Plus,Minus,ChevronLeft,ChevronRight,X,Check,Undo2,Eraser,Pencil,ImagePlus,Save,ArrowUpRight,Download,RefreshCw,Send,FileText,Network} from 'lucide-react';
+import {Plus,ChevronLeft,ChevronRight,X,Undo2,Eraser,Pencil,ImagePlus,Save,ArrowUpRight,Download,RefreshCw,Send,Network} from 'lucide-react';
 export const itemNames={drawing:'Drawing',calendar:'Calendar',document:'Documents',diagram:'Diagrams',markdown:'Markdown',memory:'Memory',team:'Teams'};
 const contentFlushes=new Set(),contentWrites=new Set();
 export async function flushNexusContent(){const results=await Promise.all([...contentWrites,...[...contentFlushes].map(save=>save())]);if(results.some(r=>r===false))throw Error('Could not save the Nexus content. Try again with Save.');}

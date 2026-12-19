@@ -14,7 +14,7 @@ const MESSAGE =
 // A question the CLI is waiting on: typing the continue message there would answer it, so it blocks.
 const approvalPrompt = /(do you want to (proceed|make this edit|create|run)|allow (this|command|once)|approve\b|\[y\/n\]|\(y\/n\)|yes, and don't ask again|press enter to confirm|waiting for (your )?approval)/i;
 function screenAsksApproval(buffer) {
-  const tail = String(buffer || "").slice(-4000).replace(/\x1b\[[0-9;?]*[ -\/]*[@-~]/g, "").replace(/\x1b\][^\x07]*\x07/g, "");
+  const tail = String(buffer || "").slice(-4000).replace(/\x1b\[[0-9;?]*[ -/]*[@-~]/g, "").replace(/\x1b\][^\x07]*\x07/g, "");
   return approvalPrompt.test(tail.split(/\r?\n/).slice(-25).join("\n"));
 }
 

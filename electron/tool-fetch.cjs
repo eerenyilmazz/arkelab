@@ -15,7 +15,7 @@ const setFetcher = (fn) => {
 const sha256 = (data) => crypto.createHash("sha256").update(data).digest("hex");
 const blobSha = (buf) => crypto.createHash("sha1").update(Buffer.concat([Buffer.from("blob " + buf.length + "\0"), buf])).digest("hex");
 const repoPattern = /^[A-Za-z0-9][A-Za-z0-9._-]{0,99}\/[A-Za-z0-9._-]{1,100}$/;
-const pathPattern = /^[A-Za-z0-9._\/-]{1,200}$/;
+const pathPattern = /^[A-Za-z0-9._/-]{1,200}$/;
 const rawUrl = (link, file = link.path) => "https://raw.githubusercontent.com/" + link.repo + "/" + link.ref + "/" + file;
 const isPackage = (link) => Boolean(link?.digest);
 async function get(url, headers = {}) {
@@ -50,7 +50,7 @@ function readFileCache(s, link) {
 const reserved = /^(con|prn|aux|nul|com\d|lpt\d)(\..*)?$/i;
 function safeRel(rel) {
   const parts = rel.split("/");
-  if (!/^[A-Za-z0-9._\/@+-]{1,200}$/.test(rel) || rel.startsWith("/") || parts.some((p) => !p || p === "." || p === ".." || p.toLowerCase() === ".git" || reserved.test(p) || /[. ]$/.test(p)))
+  if (!/^[A-Za-z0-9._/@+-]{1,200}$/.test(rel) || rel.startsWith("/") || parts.some((p) => !p || p === "." || p === ".." || p.toLowerCase() === ".git" || reserved.test(p) || /[. ]$/.test(p)))
     throw Error("Unsafe file path in the package: " + rel.slice(0, 80));
   return rel;
 }
@@ -137,7 +137,7 @@ async function ensure(s, link) {
 // Resolves the branch/tag/commit the user gave to a commit. If the path is a file it pins a file, if a folder a package (trust on first sight).
 async function pin(s, { repo, ref, path: target }) {
   if (typeof repo !== "string" || !repoPattern.test(repo)) throw Error("repo must be in owner/name format");
-  if (typeof ref !== "string" || !/^[A-Za-z0-9._\/-]{1,100}$/.test(ref) || ref.includes("..")) throw Error("Invalid ref");
+  if (typeof ref !== "string" || !/^[A-Za-z0-9._/-]{1,100}$/.test(ref) || ref.includes("..")) throw Error("Invalid ref");
   if (typeof target !== "string" || !pathPattern.test(target) || target.startsWith("/") || target.split("/").includes("..")) throw Error("Invalid path");
   const commit = (await (await get("https://api.github.com/repos/" + repo + "/commits/" + encodeURIComponent(ref), { Accept: "application/vnd.github+json" })).json()).sha;
   if (typeof commit !== "string" || !/^[0-9a-f]{40}$/.test(commit)) throw Error("Could not resolve the commit");

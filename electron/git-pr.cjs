@@ -5,7 +5,7 @@ const { execFile } = require("node:child_process");
 const { promisify } = require("node:util");
 const run = promisify(execFile);
 
-const branchName = /^(?!-)(?!.*(?:\.\.|\/\/|@\{|[~^:?*\[\\\s]))[A-Za-z0-9._/-]+(?<![./])$/;
+const branchName = /^(?!-)(?!.*(?:\.\.|\/\/|@\{|[~^:?*[\\\s]))[A-Za-z0-9._/-]+(?<![./])$/;
 
 function runner(cwd) {
   const exec = (file, args, timeout = 20000) => run(file, args, { cwd, timeout, windowsHide: true, maxBuffer: 4e6, env: { ...process.env, GH_PROMPT_DISABLED: "1", GIT_TERMINAL_PROMPT: "0", NO_COLOR: "1", CLICOLOR_FORCE: "0", GH_FORCE_TTY: "" } });

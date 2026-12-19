@@ -8,7 +8,6 @@ import { execFileSync } from "node:child_process";
 const require = createRequire(import.meta.url);
 const { Services } = require("../electron/services.cjs");
 const { definition } = require("../electron/daily-routines.cjs");
-const steps = require("../electron/workflow-steps.cjs");
 function fixture() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "arke-steps-")),
     project = path.join(root, "project"),

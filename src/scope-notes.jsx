@@ -2,7 +2,7 @@ import { msg } from './i18n.mjs';
 import React,{useState,useEffect} from 'react';
 export function ScopeNotes({state,type,id,call,update,onConsult}){
  const initial=state.scopeNotes?.[type+':'+id]||{};
- const [purpose,setPurpose]=useState(initial.purpose||''),[rules,setRules]=useState(initial.rules||''),[busy,setBusy]=useState(false),[notice,setNotice]=useState('');
+ const [purpose,setPurpose]=useState(initial.purpose||''),[rules,setRules]=useState(initial.rules||''),[busy]=useState(false),[notice,setNotice]=useState('');
  useEffect(()=>{setPurpose(initial.purpose||'');setRules(initial.rules||'');},[initial.purpose,initial.rules]);
  const save=()=>update('scope:notes',{type,id,values:{purpose,rules}});
  return <details className="terminal-assistant scope-notes"><summary>{msg("m_9560462194f64857")}</summary>

@@ -1,6 +1,6 @@
 import { msg } from '../../i18n.mjs';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Shuffle, Activity,Asterisk, TimerReset, Bot, BotMessageSquare, Check, ChevronLeft, ChevronRight, ClipboardPaste, CodeXml, Columns2, Copy, Ellipsis, Eraser, Github, Hexagon, Image, Maximize2, MessageSquare, Minimize2, Minus, MousePointer2, Network, Palette, Paperclip, Pencil, Pin, PinOff, Plus, RotateCcw, Rows2, Search, Sparkles, Square, SquareTerminal, X } from 'lucide-react';
+import { Shuffle, Activity,Asterisk, TimerReset, Bot, BotMessageSquare, Check, ChevronLeft, ChevronRight, ClipboardPaste, CodeXml, Columns2, Copy, Ellipsis, Eraser, Github, Hexagon, Image, Maximize2, MessageSquare, Minimize2, Minus, MousePointer2, Palette, Paperclip, Pencil, Pin, PinOff, Plus, RotateCcw, Rows2, Search, Sparkles, Square, SquareTerminal, X } from 'lucide-react';
 import { CachedTerminalPane } from './mountTerminalPane.jsx';
 import { terminalCache } from './terminalCache.js';
 import { isShortcutTargetAllowed, terminalShortcut } from './terminalShortcuts.js';
