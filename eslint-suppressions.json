@@ -37,11 +37,6 @@
       "count": 1
     }
   },
-  "electron/template-updates.cjs": {
-    "no-unused-vars": {
-      "count": 1
-    }
-  },
   "electron/terminal-resume.cjs": {
     "no-useless-escape": {
       "count": 1

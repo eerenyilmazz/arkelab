@@ -669,7 +669,6 @@ Object.assign(Services.prototype, require("./workflow-engine.cjs"));
 Object.assign(Services.prototype,Object.fromEntries(Object.entries(require('./daily-routines.cjs')).filter(([name])=>name.startsWith('routine'))));
 Object.assign(Services.prototype, require("./team-git.cjs"));
 Object.assign(Services.prototype, require("./packages.cjs"));
-Object.assign(Services.prototype, require("./template-updates.cjs"));
 Object.assign(Services.prototype, require("./local-services.cjs"));
 Object.assign(Services.prototype, require("./file-transactions.cjs"));
 Object.assign(Services.prototype, require("./file-packages.cjs"));
@@ -716,6 +715,25 @@ Services.prototype.scopeSearch = function (scope, query) {
   });
   return this._scopeSearchService.run(scope, query);
 };
+const { TemplateUpdateService } = require("./application/template-update-service.cjs");
+const { mergeText } = require("./infrastructure/git-merge-file.cjs");
+Services.prototype.mergeText = function (folder, local, base, incoming) {
+  return mergeText(folder, local, base, incoming);
+};
+Services.prototype.templateUpdates = function () {
+  return (this._templateUpdateService ||= new TemplateUpdateService({
+    store: servicesStore(this),
+    projects: { get: (id) => this.project(id) },
+    files: { read: (id, file) => this.fileRead(id, file), write: (id, file, content, hash) => this.fileWrite(id, file, content, hash) },
+    merge: (local, base, incoming) => this.mergeText(path.join(path.dirname(this.file), "merge-temp"), local, base, incoming),
+    newId: randomUUID,
+  }));
+};
+Services.prototype.templateUpdatePlan = function (projectId) { return this.templateUpdates().plan(projectId); };
+Services.prototype.templateUpdateApply = function (id, hash, resolutions = {}) { return this.templateUpdates().apply(id, hash, resolutions); };
+Services.prototype.templateTransaction = function (projectId, changes, values) { return this.templateUpdates().transaction(projectId, changes, values); };
+Services.prototype.templateRollbackPlan = function (projectId, updateId) { return this.templateUpdates().rollbackPlan(projectId, updateId); };
+Services.prototype.templateRollbackApply = function (id, hash) { return this.templateUpdates().rollbackApply(id, hash); };
 const { StorageService } = require("./application/storage-service.cjs");
 const { privateDataFiles } = require("./infrastructure/private-data-files.cjs");
 Services.prototype.storageService = function () {
