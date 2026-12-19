@@ -10,4 +10,9 @@ function projectGit(project) {
   return async (id, args) => (await run("git", ["-c", "core.quotepath=false", ...args], { cwd: project(id).path, windowsHide: true, timeout: 60000, maxBuffer: 2e6 })).stdout;
 }
 
-module.exports = { projectGit };
+/** Git output for a folder, with the board's larger buffer for log scans. @param {string} cwd @param {string[]} args @returns {Promise<string>} */
+async function gitIn(cwd, args) {
+  return (await run("git", ["-c", "core.quotepath=false", ...args], { cwd, windowsHide: true, timeout: 30000, maxBuffer: 4e6 })).stdout;
+}
+
+module.exports = { projectGit, gitIn };
