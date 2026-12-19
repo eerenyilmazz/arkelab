@@ -690,7 +690,15 @@ Services.prototype.layoutService = function () {
 Services.prototype.layoutSave = function (key, values) {
   return this.layoutService().save(key, values);
 };
-Object.assign(Services.prototype, require("./project-presentation.cjs"));
+const { ProjectPresentationService } = require("./application/project-presentation-service.cjs");
+Services.prototype.projectPresentation = function (projectId, values) {
+  this._projectPresentationService ||= new ProjectPresentationService({
+    store: servicesStore(this),
+    projects: { get: (id) => this.project(id) },
+    columns: board.columns,
+  });
+  return this._projectPresentationService.save(projectId, values);
+};
 Object.assign(Services.prototype, require("./scope-search.cjs"));
 Object.assign(Services.prototype, require("./async-index.cjs"));
 Object.assign(Services.prototype, require("./handoff-record.cjs"));
