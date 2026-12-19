@@ -448,8 +448,11 @@ test("after a restart the terminal token returns once the person signs in, and e
 test("a terminal keeps its original project path and only its original profile can restore its grant", async (t) => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "arke-bridge-project-"));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
-  const original = fs.mkdirSync(path.join(root, "original"), { recursive: true });
-  const replacement = fs.mkdirSync(path.join(root, "replacement"), { recursive: true });
+  // mkdirSync's return value is not a reliable path on every platform; use the paths directly.
+  const original = path.join(root, "original");
+  const replacement = path.join(root, "replacement");
+  fs.mkdirSync(original, { recursive: true });
+  fs.mkdirSync(replacement, { recursive: true });
   const s = new Services(path.join(root, "private", "state.json"));
   const project = s.addProject(original);
   s.preferences({ agentTools: true, agentToolPermissions: ["git-read"] });
