@@ -571,7 +571,7 @@ class Bridge {
             break;
           }
           case "package.apply": {
-            const plan = s._filesPlans?.get(args.id);
+            const plan = s.filesPlanPending(args.id);
             if (
               !context.packagePlans?.has(args.id) ||
               plan?.projectId !== projectId

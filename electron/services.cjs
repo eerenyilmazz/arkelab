@@ -670,7 +670,6 @@ Object.assign(Services.prototype,Object.fromEntries(Object.entries(require('./da
 Object.assign(Services.prototype, require("./team-git.cjs"));
 Object.assign(Services.prototype, require("./packages.cjs"));
 Object.assign(Services.prototype, require("./local-services.cjs"));
-Object.assign(Services.prototype, require("./file-transactions.cjs"));
 Object.assign(Services.prototype, require("./file-packages.cjs"));
 Object.assign(Services.prototype, require('./reuse.cjs'));
 Object.assign(Services.prototype, require('./ai-tools.cjs'));
@@ -715,6 +714,21 @@ Services.prototype.scopeSearch = function (scope, query) {
   });
   return this._scopeSearchService.run(scope, query);
 };
+const { FileTransactionService } = require("./application/file-transaction-service.cjs");
+const { projectFiles } = require("./infrastructure/project-files.cjs");
+Services.prototype.fileTransactions = function () {
+  return (this._fileTransactionService ||= new FileTransactionService({
+    store: servicesStore(this),
+    projects: { get: (id) => this.project(id) },
+    files: projectFiles(this),
+    newId: randomUUID,
+  }));
+};
+Services.prototype.fileOptional = function (projectId, relative) { return this.fileTransactions().readOptional(projectId, relative); };
+Services.prototype.filesPlan = function (projectId, effects, source) { return this.fileTransactions().plan(projectId, effects, source); };
+Services.prototype.filesPlanPending = function (id) { return this.fileTransactions().pending(id); };
+Services.prototype.filesApply = function (id, fingerprint, resolutions = {}) { return this.fileTransactions().apply(id, fingerprint, resolutions); };
+Services.prototype.filesRollbackPlan = function (projectId, transactionId) { return this.fileTransactions().rollbackPlan(projectId, transactionId); };
 const { TemplateUpdateService } = require("./application/template-update-service.cjs");
 const { mergeText } = require("./infrastructure/git-merge-file.cjs");
 Services.prototype.mergeText = function (folder, local, base, incoming) {
