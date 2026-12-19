@@ -666,7 +666,6 @@ for (const key of [
 Object.assign(Services.prototype, require("./team.cjs"));
 Object.assign(Services.prototype, (({ branchSlug, cardKey, ...methods }) => methods)(require("./task-git.cjs")));
 Object.assign(Services.prototype, require("./runs.cjs"));
-Object.assign(Services.prototype, require("./workflows.cjs"));
 Object.assign(Services.prototype, require("./workflow-engine.cjs"));
 Object.assign(Services.prototype,Object.fromEntries(Object.entries(require('./daily-routines.cjs')).filter(([name])=>name.startsWith('routine'))));
 Object.assign(Services.prototype, require("./team-git.cjs"));
@@ -719,6 +718,25 @@ Services.prototype.scopeSearch = function (scope, query) {
     search: (projectId, text) => this.contextSearch(projectId, text),
   });
   return this._scopeSearchService.run(scope, query);
+};
+const { HandoffService } = require("./application/handoff-service.cjs");
+const { overlaps } = require("./source-ownership.cjs");
+Services.prototype.handoff = function (projectId, taskId) {
+  // Agent runtime state is read on every call: `_agents` and `_agentPending` are attached later by main.
+  return new HandoffService({
+    store: servicesStore(this),
+    projects: { get: (id) => this.project(id) },
+    tasks: { forProject: (id, project) => this.taskForProject(id, project) },
+    overlaps: (a, b) => overlaps(this, a, b),
+    agents: {
+      pending: () => this._agentPending?.() || [],
+      starting: () => this._agents?.starting || [],
+      clientProjects: () => [...(this._agents?.clients.values() || [])].map((c) => c.record.projectId),
+    },
+    content: (id, task) => this.handoffContent(id, task),
+    files: { write: (id, file, text, hash) => this.fileWrite(id, file, text, hash) },
+    newId: randomUUID,
+  }).write(projectId, taskId);
 };
 Object.assign(Services.prototype, require("./async-index.cjs"));
 Object.assign(Services.prototype, require("./handoff-record.cjs"));
