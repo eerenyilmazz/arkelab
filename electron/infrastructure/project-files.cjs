@@ -35,6 +35,13 @@ function projectFiles(s) {
 
   return {
     readOptional,
+    /** Plain existence check under the project folder (no scope resolution, as before). @param {string} projectId @param {string} relative */
+    exists: (projectId, relative) => fs.existsSync(path.join(s.project(projectId).path, relative)),
+    /** Creates a new file directly under the real project folder; fails if it already exists. @param {string} projectId @param {string} relative @param {string} content */
+    createNew(projectId, relative, content) {
+      const root = fs.realpathSync(s.project(projectId).path);
+      fs.writeFileSync(path.join(root, relative), content, { flag: "wx" });
+    },
     /** @param {string} projectId @param {string} relative @param {string} expectedHash */
     remove(projectId, relative, expectedHash) {
       const target = s.fileTarget(projectId, relative, true);
