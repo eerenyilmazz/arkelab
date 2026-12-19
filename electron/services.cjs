@@ -677,7 +677,6 @@ Object.assign(Services.prototype, require("./file-packages.cjs"));
 Object.assign(Services.prototype, require('./reuse.cjs'));
 Object.assign(Services.prototype, require('./ai-tools.cjs'));
 Object.assign(Services.prototype, require('./git-workspace.cjs'));
-Object.assign(Services.prototype, require("./project-definition.cjs"));
 Object.assign(Services.prototype, require("./storage.cjs"));
 // Facade methods for services that were moved out of the prototype mixins (ADR-007).
 const { servicesStore } = require("./infrastructure/services-store.cjs");
@@ -718,6 +717,28 @@ Services.prototype.scopeSearch = function (scope, query) {
     search: (projectId, text) => this.contextSearch(projectId, text),
   });
   return this._scopeSearchService.run(scope, query);
+};
+const { ProjectDefinitionService } = require("./application/project-definition-service.cjs");
+Services.prototype.projectDefinitionService = function () {
+  return (this._projectDefinitionService ||= new ProjectDefinitionService({
+    projects: { get: (id) => this.project(id) },
+    files: { optional: (id, file) => this.fileOptional(id, file), read: (id, file) => this.fileRead(id, file) },
+    scripts: (id) => this.projectScan(id).scripts,
+    guidance: {
+      scopeMarkdown: (id) => require("./scope-notes.cjs").markdown(this, id),
+      agentEffects: (id) => require("./agent-guidance.cjs").effects(this, id),
+      toolGuide: (id) => require("./tool-catalog.cjs").guideFor(this, id, require("./daily-agent-guide.cjs")),
+      agentBlock: (id, provider) => require("./agent-block.cjs").build(this, id, provider),
+      replaceBlock: (content, block) => require("./agent-block.cjs").replace(content, block),
+    },
+    plan: (id, effects, source) => this.filesPlan(id, effects, source),
+  }));
+};
+Services.prototype.definitionRead = function (projectId) {
+  return this.projectDefinitionService().read(projectId);
+};
+Services.prototype.definitionPlan = function (projectId, values, provider) {
+  return this.projectDefinitionService().plan(projectId, values, provider);
 };
 const { HandoffRecordService } = require("./application/handoff-record-service.cjs");
 Services.prototype.handoffContent = function (projectId, taskId, detail = {}) {
