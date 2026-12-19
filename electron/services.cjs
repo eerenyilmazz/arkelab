@@ -671,7 +671,6 @@ Object.assign(Services.prototype, require("./workflow-engine.cjs"));
 Object.assign(Services.prototype,Object.fromEntries(Object.entries(require('./daily-routines.cjs')).filter(([name])=>name.startsWith('routine'))));
 Object.assign(Services.prototype, require("./team-git.cjs"));
 Object.assign(Services.prototype, require("./packages.cjs"));
-Object.assign(Services.prototype, require("./memory.cjs"));
 Object.assign(Services.prototype, require("./template-updates.cjs"));
 Object.assign(Services.prototype, require("./local-services.cjs"));
 Object.assign(Services.prototype, require("./file-transactions.cjs"));
@@ -698,6 +697,20 @@ Services.prototype.projectPresentation = function (projectId, values) {
     columns: board.columns,
   });
   return this._projectPresentationService.save(projectId, values);
+};
+const { DecisionService } = require("./application/decision-service.cjs");
+const { HistoryService } = require("./application/history-service.cjs");
+Services.prototype.decisionSave = function (projectId, values) {
+  this._decisionService ||= new DecisionService({
+    store: servicesStore(this),
+    projects: { get: (id) => this.project(id) },
+    files: { read: (id, file) => this.fileRead(id, file), write: (id, file, content, hash) => this.fileWrite(id, file, content, hash) },
+    newId: randomUUID,
+  });
+  return this._decisionService.save(projectId, values);
+};
+Services.prototype.recordsClear = function (type) {
+  return (this._historyService ||= new HistoryService({ store: servicesStore(this) })).clear(type);
 };
 Object.assign(Services.prototype, require("./scope-search.cjs"));
 Object.assign(Services.prototype, require("./async-index.cjs"));
