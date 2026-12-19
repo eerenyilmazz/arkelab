@@ -719,6 +719,17 @@ Services.prototype.scopeSearch = function (scope, query) {
   });
   return this._scopeSearchService.run(scope, query);
 };
+const { HandoffRecordService } = require("./application/handoff-record-service.cjs");
+Services.prototype.handoffContent = function (projectId, taskId, detail = {}) {
+  return new HandoffRecordService({
+    store: servicesStore(this),
+    projects: { get: (id) => this.project(id) },
+    tasks: { forProject: (id, project) => this.taskForProject(id, project) },
+    gitStatus: (id) => this.git(id, "status"),
+    sourceIndex: (id) => this.contextIndexAsync(id, true),
+    fileHash: (id, file) => this.fileRead(id, file).hash,
+  }).content(projectId, taskId, detail);
+};
 const { HandoffService } = require("./application/handoff-service.cjs");
 const { overlaps } = require("./source-ownership.cjs");
 Services.prototype.handoff = function (projectId, taskId) {
@@ -739,7 +750,6 @@ Services.prototype.handoff = function (projectId, taskId) {
   }).write(projectId, taskId);
 };
 Object.assign(Services.prototype, require("./async-index.cjs"));
-Object.assign(Services.prototype, require("./handoff-record.cjs"));
 Object.assign(Services.prototype, require("./migrations.cjs"));
 const companySystem = require('./company-system.cjs');
 Services.prototype.companyCatalog = function () { return companySystem.catalog(this); };

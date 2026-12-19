@@ -1,40 +1,28 @@
+// @ts-check
+// Renders the model-free handoff record from facts gathered by the application layer.
 const { createHash } = require("node:crypto");
-module.exports = {
-  async handoffContent(projectId, taskId, detail = {}) {
-    const p = this.project(projectId),
-      task = this.taskForProject(taskId, projectId);
-    let git, index;
-    try {
-      git = await this.git(projectId, "status");
-    } catch {
-      git = "Could not verify the Git status";
-    }
-    try {
-      index = await this.contextIndexAsync(projectId, true);
-    } catch {
-      index = null;
-    }
-    const digest = (value) =>
-      createHash("sha256").update(JSON.stringify(value)).digest("hex");
-    const decisions = this.data.decisions
-      .filter((d) => d.projectId === projectId)
-      .slice(-20)
-      .map((d) => {
-        let current;
-        try {
-          current = this.fileRead(projectId, d.file).hash;
-        } catch {
-          current = "not verified";
-        }
-        return `${d.title} · ${d.file} · ${d.verification} · document hash: ${current} · saved source: ${JSON.stringify(d.source)}`;
-      });
-    const runs = this.data.runs.filter((r) => r.taskId === task.id).slice(-30);
-    const integration = this.data.integrations.find(
-      (i) => i.id === task.integrationId,
-    );
+
+/** @param {unknown} value */
+const digest = (value) => createHash("sha256").update(JSON.stringify(value)).digest("hex");
+
+/**
+ * @param {{
+ *   now: string,
+ *   p: Record<string, any>,
+ *   task: Record<string, any>,
+ *   detail: { threadId?: string, turnId?: string },
+ *   git: string,
+ *   index: { indexedAt: string, indexedCount: number, truncated: boolean, entries: Record<string, { hash: string }> } | null,
+ *   runs: Array<Record<string, any>>,
+ *   decisions: string[],
+ *   integration: Record<string, any> | undefined,
+ * }} facts
+ * @returns {string}
+ */
+function renderHandoffRecord({ now, p, task, detail, git, index, runs, decisions, integration }) {
     return [
       "# Model-free handoff record",
-      `Date: ${new Date().toISOString()}`,
+      `Date: ${now}`,
       "Record format: 1",
       `Project: ${p.name} (${p.id})`,
       `Task: ${task.title} (${task.id})`,
@@ -93,5 +81,9 @@ module.exports = {
       "## Unknowns and cost",
       "This record is not a native session transfer or an AI summary. No model was called; the new agent's reading cost may be extra. Raw terminal/agent output and credentials were not added. User statements, real test results and unknowns do not replace one another.",
     ].join("\n");
-  },
-};
+}
+
+/** One line per saved decision; `currentHash` is the document's hash now or "not verified". @param {Record<string, any>} d @param {string} currentHash */
+const decisionLine = (d, currentHash) => `${d.title} · ${d.file} · ${d.verification} · document hash: ${currentHash} · saved source: ${JSON.stringify(d.source)}`;
+
+module.exports = { renderHandoffRecord, decisionLine };
