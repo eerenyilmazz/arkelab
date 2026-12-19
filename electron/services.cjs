@@ -669,7 +669,6 @@ Object.assign(Services.prototype, require("./workflow-engine.cjs"));
 Object.assign(Services.prototype,Object.fromEntries(Object.entries(require('./daily-routines.cjs')).filter(([name])=>name.startsWith('routine'))));
 Object.assign(Services.prototype, require("./local-services.cjs"));
 Object.assign(Services.prototype, require("./file-packages.cjs"));
-Object.assign(Services.prototype, require('./reuse.cjs'));
 Object.assign(Services.prototype, require('./ai-tools.cjs'));
 Object.assign(Services.prototype, require('./git-workspace.cjs'));
 // Facade methods for services that were moved out of the prototype mixins (ADR-007).
@@ -712,6 +711,25 @@ Services.prototype.scopeSearch = function (scope, query) {
   });
   return this._scopeSearchService.run(scope, query);
 };
+const { ReuseService } = require("./application/reuse-service.cjs");
+Services.prototype.reuse = function () {
+  return (this._reuseService ||= new ReuseService({
+    store: servicesStore(this),
+    projects: { get: (id) => this.project(id) },
+    scan: (id) => this.projectScan(id),
+    files: { read: (id, file) => this.fileRead(id, file), optional: (id, file) => this.fileOptional(id, file) },
+    planFiles: (id, effects, source) => this.filesPlan(id, effects, source),
+    bundles: { save: (bundle) => this.bundleSave(bundle), capture: (id, values) => this.bundleCapture(id, values), validate: (bundle) => this.bundleValidate(bundle) },
+    newId: randomUUID,
+  }));
+};
+Services.prototype.reusePropose = function (projectId, values) { return this.reuse().propose(projectId, values); };
+Services.prototype.reuseProposals = function (projectId) { return this.reuse().proposals(projectId); };
+Services.prototype.reuseAccept = function (projectId, id) { return this.reuse().accept(projectId, id); };
+Services.prototype.reuseDismiss = function (projectId, id) { return this.reuse().dismiss(projectId, id); };
+Services.prototype.reuseCapture = function (projectId, values) { return this.reuse().capture(projectId, values); };
+Services.prototype.reusePlan = function (projectId, bundleId, version, input = {}) { return this.reuse().planInstall(projectId, bundleId, version, input); };
+Services.prototype.reuseScript = function (bundleId, version) { return this.reuse().script(bundleId, version); };
 const { FeaturePackageService } = require("./application/feature-package-service.cjs");
 Services.prototype.featurePackages = function () {
   return (this._featurePackageService ||= new FeaturePackageService({
