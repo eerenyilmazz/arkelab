@@ -32,7 +32,8 @@ try {
   page.on("pageerror", (error) => errors.push(error.message));
   await page.setViewportSize({ width: 1440, height: 960 });
   const nav = page.getByRole("navigation").first();
-  const title = page.locator(".topbar strong");
+  // The breadcrumb title is the first <strong> in the top bar (the layout menu also has one).
+  const title = page.locator(".topbar > div strong").first();
   await nav.getByRole("button", { name: "Terminals", exact: true }).waitFor();
   assert.equal((await title.textContent()).trim(), "Terminals", "the app opens on the terminal view");
 
@@ -41,7 +42,7 @@ try {
     await page.waitForFunction((name) => document.querySelector(".classic-nav button.selected")?.getAttribute("aria-label") === name, group);
     for (const tab of tabs) {
       await page.locator(".view-tabs").getByRole("tab", { name: tab, exact: true }).click();
-      await page.waitForFunction((name) => document.querySelector(".topbar strong")?.textContent.trim() === name, tab);
+      await page.waitForFunction((name) => document.querySelector(".topbar > div strong")?.textContent.trim() === name, tab);
     }
   }
   await page.getByRole("heading", { level: 1 }).first().waitFor();
@@ -49,7 +50,7 @@ try {
   await page.locator(".sidebar-bottom").getByRole("button").click();
   for (const tab of SETTINGS_TABS) {
     await page.locator(".view-tabs").getByRole("tab", { name: tab, exact: true }).click();
-    await page.waitForFunction((name) => document.querySelector(".topbar strong")?.textContent.trim() === name, tab);
+    await page.waitForFunction((name) => document.querySelector(".topbar > div strong")?.textContent.trim() === name, tab);
   }
   await page.screenshot({ path: path.join(artifacts, "app-navigation.png"), fullPage: true });
   assert.deepEqual(errors, [], "no renderer errors while navigating");
