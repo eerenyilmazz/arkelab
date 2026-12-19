@@ -57,11 +57,6 @@
       "count": 3
     }
   },
-  "electron/workflows.cjs": {
-    "no-unused-vars": {
-      "count": 1
-    }
-  },
   "src/main.jsx": {
     "no-unused-vars": {
       "count": 5
