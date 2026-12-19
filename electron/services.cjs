@@ -714,6 +714,15 @@ Services.prototype.scopeSearch = function (scope, query) {
   });
   return this._scopeSearchService.run(scope, query);
 };
+const { MigrationService } = require("./application/migration-service.cjs");
+Services.prototype.migrations = function () {
+  return (this._migrationService ||= new MigrationService({
+    files: { optional: (id, file) => this.fileOptional(id, file), read: (id, file) => this.fileRead(id, file) },
+    plan: (id, effects, source) => this.filesPlan(id, effects, source),
+  }));
+};
+Services.prototype.migrationPlan = function (projectId, input) { return this.migrations().migration(projectId, input); };
+Services.prototype.dependencyPlan = function (projectId, name, from, to, section = "dependencies") { return this.migrations().dependency(projectId, name, from, to, section); };
 const { FileTransactionService } = require("./application/file-transaction-service.cjs");
 const { projectFiles } = require("./infrastructure/project-files.cjs");
 Services.prototype.fileTransactions = function () {
@@ -846,7 +855,6 @@ Services.prototype.handoff = function (projectId, taskId) {
   }).write(projectId, taskId);
 };
 Object.assign(Services.prototype, require("./async-index.cjs"));
-Object.assign(Services.prototype, require("./migrations.cjs"));
 const companySystem = require('./company-system.cjs');
 Services.prototype.companyCatalog = function () { return companySystem.catalog(this); };
 Services.prototype.companyIndex = function () { return companySystem.index(this); };
