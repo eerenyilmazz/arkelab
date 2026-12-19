@@ -676,7 +676,6 @@ Object.assign(Services.prototype, require("./file-packages.cjs"));
 Object.assign(Services.prototype, require('./reuse.cjs'));
 Object.assign(Services.prototype, require('./ai-tools.cjs'));
 Object.assign(Services.prototype, require('./git-workspace.cjs'));
-Object.assign(Services.prototype, require("./storage.cjs"));
 // Facade methods for services that were moved out of the prototype mixins (ADR-007).
 const { servicesStore } = require("./infrastructure/services-store.cjs");
 const { LayoutService } = require("./application/layout-service.cjs");
@@ -717,6 +716,26 @@ Services.prototype.scopeSearch = function (scope, query) {
   });
   return this._scopeSearchService.run(scope, query);
 };
+const { StorageService } = require("./application/storage-service.cjs");
+const { privateDataFiles } = require("./infrastructure/private-data-files.cjs");
+Services.prototype.storageService = function () {
+  // Live process maps are read on every call: `_agents` and `_serviceChildren` are attached later.
+  return (this._storageService ||= new StorageService({
+    store: servicesStore(this),
+    files: privateDataFiles(() => path.dirname(this.file)),
+    live: {
+      agentIds: () => [...(this._agents?.clients.keys() || [])],
+      serviceIds: () => [...(this._serviceChildren?.keys() || [])],
+      hasService: (id) => !!this._serviceChildren?.has(id),
+      hasAgent: (id) => !!this._agents?.clients.has(id),
+    },
+    newId: randomUUID,
+  }));
+};
+Services.prototype.retentionSave = function (values) { return this.storageService().saveRetention(values); };
+Services.prototype.storagePlan = function (values) { return this.storageService().plan(values); };
+Services.prototype.storageApply = function (id, fingerprint, automatic = false) { return this.storageService().apply(id, fingerprint, automatic); };
+Services.prototype.retentionSweep = function () { return this.storageService().sweep(); };
 const { KnowledgePackageService } = require("./application/knowledge-package-service.cjs");
 const { CatalogService } = require("./application/catalog-service.cjs");
 const { UsageService } = require("./application/usage-service.cjs");
