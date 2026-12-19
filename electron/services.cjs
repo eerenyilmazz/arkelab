@@ -681,7 +681,15 @@ Object.assign(Services.prototype, require('./ai-tools.cjs'));
 Object.assign(Services.prototype, require('./git-workspace.cjs'));
 Object.assign(Services.prototype, require("./project-definition.cjs"));
 Object.assign(Services.prototype, require("./storage.cjs"));
-Object.assign(Services.prototype, require("./layouts.cjs"));
+// Facade methods for services that were moved out of the prototype mixins (ADR-007).
+const { servicesStore } = require("./infrastructure/services-store.cjs");
+const { LayoutService } = require("./application/layout-service.cjs");
+Services.prototype.layoutService = function () {
+  return (this._layoutService ||= new LayoutService({ store: servicesStore(this) }));
+};
+Services.prototype.layoutSave = function (key, values) {
+  return this.layoutService().save(key, values);
+};
 Object.assign(Services.prototype, require("./project-presentation.cjs"));
 Object.assign(Services.prototype, require("./scope-search.cjs"));
 Object.assign(Services.prototype, require("./async-index.cjs"));
