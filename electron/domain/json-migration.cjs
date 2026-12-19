@@ -1,4 +1,4 @@
-// @ts-nocheck
+// @ts-check
 // Pure rules for JSON migrations: safe keys, JSON pointers and the reviewed JSON operations. Moved verbatim from migrations.cjs.
 const { createHash } = require('node:crypto');
 const hash = value => createHash('sha256').update(value).digest('hex');

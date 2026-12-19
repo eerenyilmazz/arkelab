@@ -1,5 +1,5 @@
-// @ts-nocheck
-// Moved verbatim from file-packages.cjs (ADR-007); types are added in a later change.
+// @ts-check
+// Moved verbatim from file-packages.cjs (ADR-007).
 const path = require("node:path");
 const { parameters, render, cleanBundle, sensitive } = require("../domain/file-package.cjs");
 
@@ -7,7 +7,11 @@ const { parameters, render, cleanBundle, sensitive } = require("../domain/file-p
 class FilePackageService {
   /** `merge(local, base, incoming)` runs the three-way text merge. */
   constructor({ store, projects, files, planFiles, merge }) {
-    Object.assign(this, { store, projects, files, planFiles, merge });
+    this.store = store;
+    this.projects = projects;
+    this.files = files;
+    this.planFiles = planFiles;
+    this.merge = merge;
   }
 
 

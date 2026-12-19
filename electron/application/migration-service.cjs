@@ -1,5 +1,5 @@
-// @ts-nocheck
-// Moved verbatim from migrations.cjs (ADR-007); types are added in a later change.
+// @ts-check
+// Moved verbatim from migrations.cjs (ADR-007).
 const { hash, forbidden, safe, transformJson } = require("../domain/json-migration.cjs");
 
 /** Plans controlled JSON/text migrations and dependency version changes; files are only changed through the file plan. */

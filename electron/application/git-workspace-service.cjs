@@ -1,5 +1,5 @@
-// @ts-nocheck
-// Moved verbatim from git-workspace.cjs (ADR-007); types are added in a later change.
+// @ts-check
+// Moved verbatim from git-workspace.cjs (ADR-007).
 const { parseRows } = require("../domain/git-output.cjs");
 
 /** The read-only Git view of a project: summary, commit details and diffs. */

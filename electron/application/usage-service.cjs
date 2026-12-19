@@ -1,11 +1,13 @@
-// @ts-nocheck
-// Moved verbatim from team.cjs (ADR-007); types are added in a later change.
+// @ts-check
+// Moved verbatim from team.cjs (ADR-007).
 const { text } = require("../domain/knowledge-catalog.cjs");
 
 /** Records measured or estimated token usage events once per source and event id. */
 class UsageService {
   constructor({ store, projects, now = () => new Date().toISOString() }) {
-    Object.assign(this, { store, projects, now });
+    this.store = store;
+    this.projects = projects;
+    this.now = now;
   }
 
   add(event) {

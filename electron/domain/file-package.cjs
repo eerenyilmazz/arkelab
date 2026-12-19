@@ -1,4 +1,4 @@
-// @ts-nocheck
+// @ts-check
 // Pure rules for versioned file packages: validation, parameters, rendering and secret patterns. Moved verbatim from file-packages.cjs.
 const { createHash } = require("node:crypto");
 const digest = (value) =>
@@ -129,6 +129,7 @@ function cleanBundle(raw) {
     )
   )
     throw Error("Package dependencies must be a pinned package ID and version");
+  /** @type {Record<string, any>} */
   const bundle = {
     format: raw.format,
     schema: 1,

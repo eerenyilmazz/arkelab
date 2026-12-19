@@ -1,4 +1,4 @@
-// @ts-nocheck
+// @ts-check
 // Template placeholder expansion for saved reusable templates. Moved verbatim from reuse.cjs.
 function expand(text, values) {
   return text.replace(
