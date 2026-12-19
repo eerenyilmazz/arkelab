@@ -1,3 +1,4 @@
+import { openOverview } from "./smoke-helpers.mjs";
 import { installStateWait } from "./wait-state.mjs";
 import { _electron as electron } from "playwright";
 import path from "node:path";
@@ -19,7 +20,7 @@ const app = await electron.launch({
 try {
   const page = await app.firstWindow();
   installStateWait(page);
-  await page.getByRole("heading", { name: "Continue production from here." }).waitFor();
+  await openOverview(page);
   const indexed = await page.evaluate(async () => {
     const s = await window.arke.call("state");
     return window.arke.call("context:search", {

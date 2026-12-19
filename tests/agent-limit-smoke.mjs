@@ -1,3 +1,4 @@
+import { openOverview } from "./smoke-helpers.mjs";
 import { _electron as electron } from "playwright";
 import { installStateWait } from "./wait-state.mjs";
 import fs from "node:fs";
@@ -19,7 +20,7 @@ const app = await electron.launch({
 try {
   const page = await app.firstWindow();
   installStateWait(page);
-  await page.getByRole("heading", { name: "Continue production from here." }).waitFor();
+  await openOverview(page);
   // Exercise IPC start reservations using real PTYs and a delayed adapter probe.
   // Provider CLI is deliberately replaced with a shell; this is not native-provider proof.
   await app.evaluate(({ app }) => {

@@ -1,3 +1,4 @@
+import { openOverview } from "./smoke-helpers.mjs";
 import { _electron as electron } from "playwright";
 import { installStateWait } from "./wait-state.mjs";
 import fs from "node:fs";
@@ -14,7 +15,7 @@ const app = await electron.launch({ args: ["."], env });
 try {
   const page = await app.firstWindow();
   installStateWait(page);
-  await page.getByRole("heading", { name: "Continue production from here." }).waitFor();
+  await openOverview(page);
   await app.evaluate(({ app }) => {
     const path = process.getBuiltinModule("node:path"),
       requireLocal = process

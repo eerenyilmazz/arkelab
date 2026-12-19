@@ -65,6 +65,9 @@ jobs:
       - run: npm run rebuild
       - run: npm run build
       - run: xvfb-run -a node scripts/run-smoke.mjs
+        env:
+          SMOKE_CONCURRENCY: 3
+          SMOKE_TIMEOUT_MS: 120000
       - if: always()
         uses: actions/upload-artifact@v4
         with:

@@ -1,3 +1,4 @@
+import { openOverview } from "./smoke-helpers.mjs";
 import { _electron as electron, chromium } from "playwright";
 import fs from "node:fs";
 import path from "node:path";
@@ -48,7 +49,7 @@ const app = await electron.launch({ executablePath: newExe, env });
 let cdp;
 try {
   const page = await app.firstWindow();
-  await page.getByRole("heading", { name: "Continue production from here." }).waitFor();
+  await openOverview(page);
   const current = await page.evaluate(() => window.arke.call("state"));
   assert.equal(current.schema, 3);
   assert.equal(current.tasks[0].id, "preserved-task");

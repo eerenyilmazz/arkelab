@@ -1,3 +1,4 @@
+import { launchOptions } from "./smoke-helpers.mjs";
 import {_electron as electron} from 'playwright';
 import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url),{Services}=require('../electron/services.cjs');
@@ -5,7 +6,7 @@ const root=fs.mkdtempSync(path.resolve('.test-artifacts/scope-ui-')),source=path
 const s=new Services(path.join(data,'state.json')),p=s.addProject(source);
 if(process.env.ARKE_SCOPE_SHARE_TEST){s.data.sharedProjectNotes=[{id:'test-shared-note',workspaceId:p.workspaceId,key:'common-project-v1',name:'Shared project',notes:{purpose:'Shared project purpose',rules:'Shared project rule'}}];s.save();}
 const env={...process.env,ARKELAB_DATA_DIR:data};delete env.ELECTRON_RUN_AS_NODE;
-const app=await electron.launch({executablePath:path.resolve(process.env.ARKE_PACKAGED_EXE||'release/v0.11.0/win-unpacked/ArkeLab Dev.exe'),env});
+const app=await electron.launch(launchOptions(env));
 try{
  await app.evaluate(()=>{const original=globalThis.fetch;globalThis.scopeCalls=0;globalThis.fetch=async(url,...args)=>{if(String(url).startsWith('https://api.github.com/search/repositories')){globalThis.scopeCalls++;return {ok:true,json:async()=>({items:[{full_name:'example/skill',html_url:'https://github.com/example/skill',stargazers_count:321,pushed_at:'2026-10-21',license:{spdx_id:'MIT'},description:'Fixture recommendation'}]})};}return original(url,...args);};});
  const page=await app.firstWindow();await page.getByLabel('Active project',{exact:true}).selectOption(p.id);

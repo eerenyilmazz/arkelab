@@ -1,3 +1,4 @@
+import { openOverview } from "./smoke-helpers.mjs";
 // Opt-in: manual server proof or ARKE_MANAGED_IDE=1 for real one-click download/start in owned fixtures.
 import { _electron as electron } from "playwright";
 import { installStateWait } from "./wait-state.mjs";
@@ -74,7 +75,7 @@ const wait = async (fn, label) => {
 try {
   const page = await app.firstWindow();
   installStateWait(page);
-  await page.getByRole("heading", { name: "Continue production from here." }).waitFor();
+  await openOverview(page);
   await app.evaluate(({ dialog }, folder) => {
     dialog.showOpenDialog = async () => ({
       canceled: false,

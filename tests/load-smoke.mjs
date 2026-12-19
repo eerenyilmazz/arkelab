@@ -1,3 +1,4 @@
+import { openOverview } from "./smoke-helpers.mjs";
 import { _electron as electron } from "playwright";
 import fs from "node:fs";
 import path from "node:path";
@@ -36,7 +37,7 @@ const report = { files: 1500, firstIndexMs, unchangedIndexMs };
 try {
   const page = await app.firstWindow();
   installStateWait(page);
-  await page.getByRole("heading", { name: "Continue production from here." }).waitFor();
+  await openOverview(page);
   await app.evaluate(({ dialog }, source) => {
     dialog.showOpenDialog = async () => ({
       canceled: false,

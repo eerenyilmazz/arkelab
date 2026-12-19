@@ -1,3 +1,4 @@
+import { openOverview } from "./smoke-helpers.mjs";
 import { _electron as electron } from "playwright";
 import { installStateWait } from "./wait-state.mjs";
 import fs from "node:fs";
@@ -25,7 +26,7 @@ const app = await electron.launch({ args: ["."], env });
 try {
   const page = await app.firstWindow();
   installStateWait(page);
-  await page.getByRole("heading", { name: "Continue production from here." }).waitFor();
+  await openOverview(page);
   await app.evaluate(({ dialog }, folder) => {
     dialog.showOpenDialog = async () => ({
       canceled: false,
@@ -34,7 +35,7 @@ try {
   }, folder);
   await page.evaluate(() => window.arke.call("project:add"));
   await page.reload();
-  await page.getByRole("heading", { name: "Continue production from here." }).waitFor();
+  await openOverview(page);
   const nav = (name) =>
     page.getByRole("navigation").getByRole("button", { name, exact: true });
   const capture = async (file) => {
@@ -147,7 +148,7 @@ try {
   await page.getByLabel("Terminal split direction").selectOption("vertical");
   await page.getByText("Layout", { exact: true }).click();
   await page.reload();
-  await page.getByRole("heading", { name: "Continue production from here." }).waitFor();
+  await openOverview(page);
   assert.equal(
     await page
       .locator(".workarea")
