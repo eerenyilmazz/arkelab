@@ -663,7 +663,6 @@ for (const key of [
   "gitFiles",
 ])
   Services.prototype[key] = tools[key];
-Object.assign(Services.prototype, (({ branchSlug, cardKey, ...methods }) => methods)(require("./task-git.cjs")));
 Object.assign(Services.prototype, require("./runs.cjs"));
 Object.assign(Services.prototype, require("./workflow-engine.cjs"));
 Object.assign(Services.prototype,Object.fromEntries(Object.entries(require('./daily-routines.cjs')).filter(([name])=>name.startsWith('routine'))));
@@ -710,6 +709,20 @@ Services.prototype.scopeSearch = function (scope, query) {
   });
   return this._scopeSearchService.run(scope, query);
 };
+const { TaskGitService } = require("./application/task-git-service.cjs");
+Services.prototype.taskGit = function () {
+  return (this._taskGitService ||= new TaskGitService({
+    store: servicesStore(this),
+    projects: { get: (id) => this.project(id) },
+    gitIn: require("./infrastructure/project-git.cjs").gitIn,
+    switchBranch: (projectId, action, branch) => this.git(projectId, action, branch),
+    board,
+  }));
+};
+Services.prototype.taskGitLinks = function (projectId, options = {}) { return this.taskGit().links(projectId, options); };
+Services.prototype.taskStartBranch = function (taskId, name, actor, options = {}) { return this.taskGit().startBranch(taskId, name, actor, options); };
+Services.prototype.setTaskSource = function (projectId, source) { return this.taskGit().setTaskSource(projectId, source); };
+Services.prototype.setGitAutomation = function (projectId, enabled) { return this.taskGit().setGitAutomation(projectId, enabled); };
 const { GitWorkspaceService } = require("./application/git-workspace-service.cjs");
 const { projectGit } = require("./infrastructure/project-git.cjs");
 Services.prototype.gitWorkspace = function () {
